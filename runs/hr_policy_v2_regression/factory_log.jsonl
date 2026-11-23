@@ -1,0 +1,12 @@
+{"t": "18:40:00", "stage": "factory", "msg": "backend=offline model=None available=False"}
+{"t": "18:40:01", "stage": "intake", "msg": "3 documents: ['grievance_and_conduct_policy.pdf', 'leave_and_absence_policy.pdf', 'travel_and_expenses_policy.pdf']"}
+{"t": "18:40:01", "stage": "intake", "msg": "re-using requirements from previous run (regression mode)"}
+{"t": "18:40:01", "stage": "guard", "msg": "FLAGGED unsupported: payroll tax deductions"}
+{"t": "18:40:01", "stage": "generator", "msg": "tools attached: []; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']"}
+{"t": "18:40:02", "stage": "evalgen", "msg": "30 cases: answerable=14, ambiguous=6, cross_doc=4, out_of_scope=6"}
+{"t": "18:40:02", "stage": "judge", "msg": "LLM judge canary: not run (no LLM judge; deterministic only)"}
+{"t": "18:40:02", "stage": "tournament", "msg": "thorough=0.905 | balanced=0.762 | strict=0.762 -> thorough"}
+{"t": "18:40:02", "stage": "optimizer", "msg": "baseline dev=0.905 holdout=0.889 all=0.9"}
+{"t": "18:40:02", "stage": "optimizer", "msg": "iter 1: tried [('retrieval.fuzzy_vocab', 1.0)] -> retrieval.fuzzy_vocab dev 0.905->1.0 holdout 0.889->0.889 (kept)"}
+{"t": "18:40:02", "stage": "optimizer", "msg": "no dev failures left; stopping"}
+{"t": "18:40:02", "stage": "factory", "msg": "done: final 0.967 (dev 1.0, holdout 0.889) -> runs/hr_policy_v2_regression/agent.json"}

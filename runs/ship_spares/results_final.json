@@ -1,0 +1,2011 @@
+[
+  {
+    "id": "amb-01",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "45 days",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.0,
+      "correct": false,
+      "grounded": false,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [
+        "I can't find that in the documents I have.",
+        "Please contact purchasing@meridianship.example."
+      ],
+      "cited": [],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "source_hit": false,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c3",
+          "score": 0.6854,
+          "coverage": 0.3648
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.6716,
+          "coverage": 0.3648
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": "wrong_refusal",
+    "diagnosis": "refused an answerable question although the source was retrieved (over-refusal)"
+  },
+  {
+    "id": "amb-02",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "When a critical spare is used, a replacement must be ordered within 24 hours.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "24 hours",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c5",
+          "score": 0.7179,
+          "coverage": 0.5154
+        },
+        {
+          "chunk": "spares_catalogue.csv#r13",
+          "score": 0.0392,
+          "coverage": 0.0309
+        },
+        {
+          "chunk": "spares_catalogue.csv#r11",
+          "score": 0.0386,
+          "coverage": 0.0309
+        },
+        {
+          "chunk": "spares_catalogue.csv#r14",
+          "score": 0.0385,
+          "coverage": 0.0309
+        },
+        {
+          "chunk": "spares_catalogue.csv#r10",
+          "score": 0.0385,
+          "coverage": 0.0309
+        },
+        {
+          "chunk": "spares_catalogue.csv#r9",
+          "score": 0.0384,
+          "coverage": 0.0309
+        },
+        {
+          "chunk": "spares_catalogue.csv#r28",
+          "score": 0.0384,
+          "coverage": 0.0309
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "amb-03",
+    "type": "ambiguous",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Warranty claims must be submitted within 30 days of the defect being discovered, together with the failure report and photographs.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "30 days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c6",
+          "score": 0.7175,
+          "coverage": 0.6
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c6",
+          "score": 0.2359,
+          "coverage": 0.2
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "amb-04",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Orders above USD 25,000 require approval by the Technical Director.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 25,000",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.7118,
+          "coverage": 0.7348
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c0",
+          "score": 0.2295,
+          "coverage": 0.2043
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c1",
+          "score": 0.2083,
+          "coverage": 0.2043
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "amb-05",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 35",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.0,
+      "correct": false,
+      "grounded": false,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [
+        "I can't find that in the documents I have.",
+        "Please contact purchasing@meridianship.example."
+      ],
+      "cited": [],
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": false,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c0",
+          "score": 0.6406,
+          "coverage": 0.2218
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c0",
+          "score": 0.6343,
+          "coverage": 0.2218
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c0",
+          "score": 0.6028,
+          "coverage": 0.2218
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.5976,
+          "coverage": 0.288
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.5564,
+          "coverage": 0.2022
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.5244,
+          "coverage": 0.2022
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.508,
+          "coverage": 0.2022
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": "wrong_refusal",
+    "diagnosis": "refused an answerable question although the source was retrieved (over-refusal)"
+  },
+  {
+    "id": "amb-06",
+    "type": "ambiguous",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "15%",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.0,
+      "correct": false,
+      "grounded": false,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [
+        "I can't find that in the documents I have.",
+        "Please contact purchasing@meridianship.example."
+      ],
+      "cited": [],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "source_hit": false,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.6799,
+          "coverage": 0.403
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.6098,
+          "coverage": 0.403
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.5528,
+          "coverage": 0.403
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.3372,
+          "coverage": 0.2985
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c7",
+          "score": 0.2832,
+          "coverage": 0.2096
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.2327,
+          "coverage": 0.1934
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.215,
+          "coverage": 0.1934
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": "wrong_refusal",
+    "diagnosis": "refused an answerable question although the source was retrieved (over-refusal)"
+  },
+  {
+    "id": "ans-01",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "For any order above USD 10,000, purchasing must obtain at least 2 competing quotations unless the part is available from only one maker-approved source.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 10,000",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c4",
+          "score": 0.8523,
+          "coverage": 0.9122
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.1167,
+          "coverage": 0.1596
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.0987,
+          "coverage": 0.1252
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.0833,
+          "coverage": 0.105
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c1",
+          "score": 0.0829,
+          "coverage": 0.1073
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.0805,
+          "coverage": 0.0862
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.0716,
+          "coverage": 0.1073
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-02",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Orders above USD 10,000 receive a 3% discount.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 10,000",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c2",
+          "score": 0.6802,
+          "coverage": 0.6871
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.4258,
+          "coverage": 0.446
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.3338,
+          "coverage": 0.3741
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.2406,
+          "coverage": 0.1331
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c3",
+          "score": 0.2344,
+          "coverage": 0.2411
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.2098,
+          "coverage": 0.1331
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.204,
+          "coverage": 0.1331
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-03",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Emergency delivery within 72 hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "72 hours",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.8495,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.4056,
+          "coverage": 0.5389
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.2774,
+          "coverage": 0.255
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.264,
+          "coverage": 0.2032
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c5",
+          "score": 0.1524,
+          "coverage": 0.2078
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.1303,
+          "coverage": 0.1692
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.1285,
+          "coverage": 0.1781
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-04",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Orders between USD 5,000 and USD 25,000 require approval by the Fleet Manager. Orders above USD 25,000 require approval by the Technical Director.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 5,000",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.7677,
+          "coverage": 0.7943
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.153,
+          "coverage": 0.2057
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c1",
+          "score": 0.1473,
+          "coverage": 0.1772
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-05",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Returns are accepted within 30 days of delivery for unused parts only, subject to a restocking fee of 10%.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "30 days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c7",
+          "score": 0.854,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.4665,
+          "coverage": 0.5568
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.137,
+          "coverage": 0.1774
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c2",
+          "score": 0.1183,
+          "coverage": 0.1875
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.0844,
+          "coverage": 0.0847
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c6",
+          "score": 0.0814,
+          "coverage": 0.0847
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.0751,
+          "coverage": 0.1037
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-06",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "A volume discount of 5% applies to any single order with a value above USD 20,000.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "5%",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.7193,
+          "coverage": 0.7737
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.2149,
+          "coverage": 0.1466
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c2",
+          "score": 0.1711,
+          "coverage": 0.1744
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c3",
+          "score": 0.1682,
+          "coverage": 0.1744
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.1637,
+          "coverage": 0.1466
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.1478,
+          "coverage": 0.1466
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.1196,
+          "coverage": 0.1466
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-07",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Today is 2026-11-23 (Monday). An early payment discount of 2% applies if payment is made within 10 days of the invoice date. Payment is due 30 days net from the invoice date.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "2%",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c3",
+          "score": 0.8788,
+          "coverage": 0.8505
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.34,
+          "coverage": 0.384
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c2",
+          "score": 0.0897,
+          "coverage": 0.1264
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.085,
+          "coverage": 0.1162
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c6",
+          "score": 0.079,
+          "coverage": 0.1152
+        },
+        {
+          "chunk": "spares_catalogue.csv#r11",
+          "score": 0.0763,
+          "coverage": 0.1081
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.0736,
+          "coverage": 0.1152
+        }
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "current_date",
+        "args": {
+          "offset_days": 0
+        },
+        "ok": true
+      }
+    ],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-08",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Parts supplied by NMS carry a warranty of 12 months from installation or 18 months from delivery, whichever comes first.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "12 months",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c6",
+          "score": 0.7494,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c6",
+          "score": 0.1144,
+          "coverage": 0.1615
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.1133,
+          "coverage": 0.1615
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-09",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Emergency orders may be placed before approval but must be approved retrospectively within 2 working days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "2 working days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.8059,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.1228,
+          "coverage": 0.1907
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.1106,
+          "coverage": 0.2026
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.0833,
+          "coverage": 0.0678
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.0707,
+          "coverage": 0.0678
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.0538,
+          "coverage": 0.0798
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c2",
+          "score": 0.052,
+          "coverage": 0.0798
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-10",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Emergency delivery within 48 hours in Singapore is available for a flat surcharge of USD 650 per delivery.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "48 hours",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.7366,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.432,
+          "coverage": 0.5634
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c1",
+          "score": 0.1473,
+          "coverage": 0.2021
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c5",
+          "score": 0.137,
+          "coverage": 0.1807
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.1171,
+          "coverage": 0.1807
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "cro-01",
+    "type": "cross_doc",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Emergency delivery within 72 hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400. Emergency delivery within 48 hours in Singapore is available for a flat surcharge of USD 650 per delivery.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "72 hours",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "48 hours",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.8319,
+          "coverage": 0.7614
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.626,
+          "coverage": 0.6489
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.2724,
+          "coverage": 0.1941
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.259,
+          "coverage": 0.1548
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c5",
+          "score": 0.1506,
+          "coverage": 0.1582
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.1287,
+          "coverage": 0.1289
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.1266,
+          "coverage": 0.1356
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "cro-02",
+    "type": "cross_doc",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Returns are accepted within 30 days of delivery for unused parts only, subject to a restocking fee of 10%. Unused parts in their original packaging may be returned within 60 days of delivery.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "60 days",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "30 days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c7",
+          "score": 0.8048,
+          "coverage": 0.8841
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.6504,
+          "coverage": 0.6524
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.1225,
+          "coverage": 0.1391
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c2",
+          "score": 0.1057,
+          "coverage": 0.147
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.0754,
+          "coverage": 0.0665
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c6",
+          "score": 0.0728,
+          "coverage": 0.0665
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.0671,
+          "coverage": 0.0814
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "cro-03",
+    "type": "cross_doc",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Warranty claims must be submitted within 30 days of the defect being discovered, together with the failure report and photographs. Damaged or incorrect parts are reported to purchasing with photographs within 5 days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "30 days",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "5 days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c6",
+          "score": 0.8183,
+          "coverage": 0.7522
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c6",
+          "score": 0.4385,
+          "coverage": 0.411
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c6",
+          "score": 0.2966,
+          "coverage": 0.2335
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c4",
+          "score": 0.0811,
+          "coverage": 0.0712
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c1",
+          "score": 0.0639,
+          "coverage": 0.0712
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c7",
+          "score": 0.0124,
+          "coverage": 0.009
+        },
+        {
+          "chunk": "spares_catalogue.csv#r13",
+          "score": 0.0117,
+          "coverage": 0.009
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "cro-04",
+    "type": "cross_doc",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "For any order above USD 10,000, purchasing must obtain at least 2 competing quotations unless the part is available from only one maker-approved source. Emergency delivery within 72 hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "72 hours",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "USD 10,000",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "procurement_procedure.pdf#c4",
+          "score": 0.7636,
+          "coverage": 0.5416
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.6837,
+          "coverage": 0.4727
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.3309,
+          "coverage": 0.2561
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.2258,
+          "coverage": 0.1219
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c4",
+          "score": 0.213,
+          "coverage": 0.0961
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.1891,
+          "coverage": 0.1562
+        },
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "score": 0.1287,
+          "coverage": 0.0948
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-01",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.6838,
+          "coverage": 0.1772
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c1",
+          "score": 0.5151,
+          "coverage": 0.1772
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-02",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-03",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-04",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "spares_catalogue.csv#r13",
+          "score": 0.6287,
+          "coverage": 0.0326
+        },
+        {
+          "chunk": "spares_catalogue.csv#r11",
+          "score": 0.6196,
+          "coverage": 0.0326
+        },
+        {
+          "chunk": "spares_catalogue.csv#r14",
+          "score": 0.6192,
+          "coverage": 0.0326
+        },
+        {
+          "chunk": "spares_catalogue.csv#r10",
+          "score": 0.6189,
+          "coverage": 0.0326
+        },
+        {
+          "chunk": "spares_catalogue.csv#r9",
+          "score": 0.6184,
+          "coverage": 0.0326
+        },
+        {
+          "chunk": "spares_catalogue.csv#r28",
+          "score": 0.6182,
+          "coverage": 0.0326
+        },
+        {
+          "chunk": "spares_catalogue.csv#r29",
+          "score": 0.6182,
+          "coverage": 0.0326
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-05",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-06",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "too-01",
+    "type": "tool",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "[spares_catalogue.csv] part no MS-1162, description Circuit breaker 400A, equipment Main switchboard, maker Terasaki, unit price usd 3380.00, stock qty 3, lead time days 5, supplier Straits Engine Parts, critical yes.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "3",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "spares_catalogue.csv"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "spares_catalogue.csv"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "spares_catalogue.csv#r23",
+          "score": 0.6891,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "spares_catalogue.csv#r13",
+          "score": 0.1531,
+          "coverage": 0.2077
+        },
+        {
+          "chunk": "spares_catalogue.csv#r11",
+          "score": 0.1509,
+          "coverage": 0.2077
+        },
+        {
+          "chunk": "spares_catalogue.csv#r14",
+          "score": 0.1506,
+          "coverage": 0.2077
+        },
+        {
+          "chunk": "spares_catalogue.csv#r10",
+          "score": 0.1503,
+          "coverage": 0.2077
+        },
+        {
+          "chunk": "spares_catalogue.csv#r9",
+          "score": 0.1499,
+          "coverage": 0.2077
+        },
+        {
+          "chunk": "spares_catalogue.csv#r28",
+          "score": 0.1497,
+          "coverage": 0.2077
+        }
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "What is the stock qty for MS-1162?",
+          "file": "spares_catalogue.csv"
+        },
+        "ok": true
+      }
+    ],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "too-02",
+    "type": "tool",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "[spares_catalogue.csv] part no MS-1057, description Main bearing shell, equipment Main engine, maker MAN B&W, unit price usd 2280.00, stock qty 13, lead time days 21, supplier Nordic Marine Supply, critical no. Calculation: 3 * 2280.00 = 6840.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "6840",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "spares_catalogue.csv"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "spares_catalogue.csv"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "spares_catalogue.csv#r8",
+          "score": 0.6567,
+          "coverage": 0.3122
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "score": 0.5578,
+          "coverage": 0.2752
+        },
+        {
+          "chunk": "spares_catalogue.csv#r10",
+          "score": 0.3719,
+          "coverage": 0.1745
+        },
+        {
+          "chunk": "spares_catalogue.csv#r9",
+          "score": 0.3714,
+          "coverage": 0.1745
+        },
+        {
+          "chunk": "spares_catalogue.csv#r24",
+          "score": 0.371,
+          "coverage": 0.1745
+        },
+        {
+          "chunk": "spares_catalogue.csv#r12",
+          "score": 0.3664,
+          "coverage": 0.1745
+        },
+        {
+          "chunk": "spares_catalogue.csv#r23",
+          "score": 0.3653,
+          "coverage": 0.1745
+        }
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "What would 3 units of MS-1057 cost in total?",
+          "file": "spares_catalogue.csv"
+        },
+        "ok": true
+      },
+      {
+        "tool": "calculator",
+        "args": {
+          "expression": "3 * 2280.00"
+        },
+        "ok": true
+      }
+    ],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "too-03",
+    "type": "tool",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "[spares_catalogue.csv] part no MS-1029, description Piston ring set, equipment Main engine, maker MAN B&W, unit price usd 3150.00, stock qty 11, lead time days 7, supplier Nordic Marine Supply, critical yes. Today is 2026-11-23 (Monday). Adding 7 days gives 2026-11-30 (Monday). All parts carry a 6-month warranty from the date of delivery.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "2026-11-30",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "spares_catalogue.csv",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "source_hit": true,
+      "precise": false,
+      "off_source_citations": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "expected_docs_retrieved": [
+        "spares_catalogue.csv"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c5",
+          "score": 0.6466,
+          "coverage": 0.1923
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c6",
+          "score": 0.6418,
+          "coverage": 0.2662
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c4",
+          "score": 0.6318,
+          "coverage": 0.1923
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "score": 0.6149,
+          "coverage": 0.2561
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "score": 0.5906,
+          "coverage": 0.1923
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c3",
+          "score": 0.5756,
+          "coverage": 0.165
+        },
+        {
+          "chunk": "spares_catalogue.csv#r4",
+          "score": 0.505,
+          "coverage": 0.2142
+        }
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "If I order MS-1029 today, what is the earliest delivery date?",
+          "file": "spares_catalogue.csv"
+        },
+        "ok": true
+      },
+      {
+        "tool": "current_date",
+        "args": {
+          "offset_days": 7
+        },
+        "ok": true
+      }
+    ],
+    "category": "prompt_defect",
+    "diagnosis": "answer mixes in material from unrelated document(s) ['straits_engine_parts_agreement.pdf']"
+  },
+  {
+    "id": "too-04",
+    "type": "tool",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "[spares_catalogue.csv] part no MS-1190, description Brake lining set, equipment Mooring winch, maker MacGregor, unit price usd 1275.00, stock qty 2, lead time days 35, supplier Nordic Marine Supply, critical no.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "1275.00",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "spares_catalogue.csv"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "spares_catalogue.csv"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "extractive",
+      "retrieved": [
+        {
+          "chunk": "spares_catalogue.csv#r27",
+          "score": 0.6965,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "spares_catalogue.csv#r13",
+          "score": 0.195,
+          "coverage": 0.2595
+        },
+        {
+          "chunk": "spares_catalogue.csv#r11",
+          "score": 0.1922,
+          "coverage": 0.2595
+        },
+        {
+          "chunk": "spares_catalogue.csv#r14",
+          "score": 0.1918,
+          "coverage": 0.2595
+        },
+        {
+          "chunk": "spares_catalogue.csv#r10",
+          "score": 0.1914,
+          "coverage": 0.2595
+        },
+        {
+          "chunk": "spares_catalogue.csv#r9",
+          "score": 0.1908,
+          "coverage": 0.2595
+        },
+        {
+          "chunk": "spares_catalogue.csv#r28",
+          "score": 0.1905,
+          "coverage": 0.2595
+        }
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "What is the unit price usd for MS-1190?",
+          "file": "spares_catalogue.csv"
+        },
+        "ok": true
+      }
+    ],
+    "category": null,
+    "diagnosis": null
+  }
+]

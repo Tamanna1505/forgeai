@@ -1,0 +1,22 @@
+Write the system prompt for a small open-source language model that will act as a retrieval-grounded assistant. The model is weak, so the prompt must be short (under 350 words), concrete and numbered.
+
+REQUIREMENTS:
+{{requirements}}
+
+TOOLS ATTACHED (mention only these; if empty, say the assistant has no tools):
+{{tools}}
+
+REFUSAL MESSAGE (use verbatim): {{refusal_message}}
+
+OUTPUT CONTRACT the assistant must follow (it must reply with ONE JSON object):
+{{contract}}
+
+The prompt MUST:
+1. State who the assistant serves and its scope.
+2. Require answering ONLY from the CONTEXT passages and TOOL RESULTS given with each question - no outside knowledge.
+3. Say exactly when to refuse (out of scope, not in context, any must-refuse topic) and to set "refused": true with the refusal message.
+4. Require citations (document ids) for every answer.
+5. Require copying numbers, amounts, dates and limits exactly.
+6. Require the JSON output format.
+
+Return ONLY JSON: {"system_prompt": "..."}

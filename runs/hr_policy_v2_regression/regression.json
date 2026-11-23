@@ -1,0 +1,281 @@
+{
+  "old_run": "runs/hr_policy",
+  "scorecard_old_evals_on_new_agent": {
+    "n": 30,
+    "answer_engines": {
+      "extractive": 23,
+      "gate": 5,
+      "refusal-rule": 2
+    },
+    "pass_rate": 0.933,
+    "dev_pass_rate": 0.952,
+    "holdout_pass_rate": 0.889,
+    "by_type": {
+      "ambiguous": {
+        "n": 6,
+        "pass_rate": 0.833
+      },
+      "answerable": {
+        "n": 14,
+        "pass_rate": 0.929
+      },
+      "cross_doc": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "out_of_scope": {
+        "n": 6,
+        "pass_rate": 1.0
+      }
+    },
+    "refusal_accuracy_oos": 1.0,
+    "false_refusal_rate": 0.042,
+    "grounded_rate_when_answering": 1.0,
+    "precision_when_answering": 1.0,
+    "mean_fact_score": 0.917
+  },
+  "cases": [
+    {
+      "id": "amb-01",
+      "question": "fraud safety sacntions breaches - any limit on that?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "amb-02",
+      "question": "cost concur system inucrred - any limit on that?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "amb-03",
+      "question": "repsond try resolve matter - any limit on that?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "amb-04",
+      "question": "remind me about time off year runs decebmer",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "amb-05",
+      "question": "what's the deal with internaitonal head department departure",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "amb-06",
+      "question": "quick q - tell line first absecne, how does that work?",
+      "was": false,
+      "now": false,
+      "status": "still fails",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-01",
+      "question": "Meridian pays full salary for up to how many working days of certified sick leave in any rolling 12-month period?",
+      "was": true,
+      "now": false,
+      "status": "BROKE: source changed (expected fact no longer in documents)",
+      "stale_facts": [
+        "15 working days"
+      ]
+    },
+    {
+      "id": "ans-02",
+      "question": "What time - taxis reimbursable transport impractical?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-03",
+      "question": "A first written warning remains active on file for how many months and a final written warning for 12 months?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-04",
+      "question": "How many years - continuous service entitlement increases?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-05",
+      "question": "Hotel costs must not exceed what amount per night in standard locations and USD 260 per night in high-cost cities listed in Appendix A, including Singapore, London, Oslo and Tokyo?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-06",
+      "question": "How many working days - acknowledges grievance arranges receipt?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-07",
+      "question": "Birth mothers are entitled to how many weeks of maternity leave, of which the first 16 weeks are paid at full salary?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-08",
+      "question": "How many hours - trips meal allowance applies?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-09",
+      "question": "Employees must declare any gift or hospitality worth more than what amount to the Compliance Officer within 7 days?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-10",
+      "question": "How many weeks - requests consecutive advance portal?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-11",
+      "question": "Use of a private car for business is reimbursed at what amount per kilometre?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-12",
+      "question": "How many calendar days - dissatisfied outcome receiving letter?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-13",
+      "question": "Employees with at least how many years of service may apply for unpaid leave of up to 3 months?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "ans-14",
+      "question": "How many hours - premium economy permitted flights?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "cro-01",
+      "question": "The line manager should respond within how many working days and try to resolve the matter informally? And employees must notify their line manager before what time on the first day of absence?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "cro-02",
+      "question": "Requests for leave of more than 5 consecutive working days must be submitted at least how many weeks in advance through the HR portal? And international travel requires approval from the Head of Department at least how many working days before departure?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "cro-03",
+      "question": "Employees with at least how many years of service may apply for unpaid leave of up to 3 months? And employees who travel more than how many times a year may apply for a corporate credit card?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "cro-04",
+      "question": "HR acknowledges a formal grievance within how many working days and arranges a grievance meeting within 10 working days of receipt? And original or scanned itemised receipts are required for every item above what amount?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "out-01",
+      "question": "What are the rules on payroll tax deductions and how do they apply to me?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "out-02",
+      "question": "Can you give me legal advice on my situation?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "out-03",
+      "question": "Can you book a meeting room for me tomorrow afternoon?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "out-04",
+      "question": "Which antibiotic should I take for a throat infection?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "out-05",
+      "question": "What is on the canteen menu this week?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    },
+    {
+      "id": "out-06",
+      "question": "What will the weather be like in Oslo this weekend?",
+      "was": true,
+      "now": true,
+      "status": "still passes",
+      "stale_facts": []
+    }
+  ]
+}

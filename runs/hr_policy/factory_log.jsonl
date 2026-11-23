@@ -1,0 +1,12 @@
+{"t": "18:39:56", "stage": "factory", "msg": "backend=offline model=None available=False"}
+{"t": "18:39:56", "stage": "intake", "msg": "3 documents: ['grievance_and_conduct_policy.pdf', 'leave_and_absence_policy.pdf', 'travel_and_expenses_policy.pdf']"}
+{"t": "18:39:57", "stage": "intake", "msg": "brief topics: ['annual leave', 'sick leave', 'parental leave', 'travel expense claims', 'grievance process', 'payroll tax deductions'] | groundability: annual leave=supported(1.0), sick leave=supported(1.0), parental leave=supported(1.0), travel expense claims=supported(1.0), grievance process=supported(1.0), payroll tax deductions=unsupported(0.333)"}
+{"t": "18:39:57", "stage": "guard", "msg": "FLAGGED unsupported: payroll tax deductions"}
+{"t": "18:39:57", "stage": "generator", "msg": "tools attached: []; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']"}
+{"t": "18:39:57", "stage": "evalgen", "msg": "30 cases: answerable=14, ambiguous=6, cross_doc=4, out_of_scope=6"}
+{"t": "18:39:57", "stage": "judge", "msg": "LLM judge canary: not run (no LLM judge; deterministic only)"}
+{"t": "18:39:58", "stage": "tournament", "msg": "thorough=0.905 | balanced=0.762 | strict=0.762 -> thorough"}
+{"t": "18:39:58", "stage": "optimizer", "msg": "baseline dev=0.905 holdout=0.889 all=0.9"}
+{"t": "18:39:58", "stage": "optimizer", "msg": "iter 1: tried [('retrieval.fuzzy_vocab', 1.0)] -> retrieval.fuzzy_vocab dev 0.905->1.0 holdout 0.889->0.889 (kept)"}
+{"t": "18:39:58", "stage": "optimizer", "msg": "no dev failures left; stopping"}
+{"t": "18:39:58", "stage": "factory", "msg": "done: final 0.967 (dev 1.0, holdout 0.889) -> runs/hr_policy/agent.json"}

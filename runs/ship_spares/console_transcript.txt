@@ -1,0 +1,16 @@
+[18:39:58] factory    backend=offline model=None available=False
+[18:39:58] intake     4 documents: ['nordic_marine_supply_terms.pdf', 'procurement_procedure.pdf', 'spares_catalogue.csv', 'straits_engine_parts_agreement.pdf']
+[18:39:59] intake     brief topics: ['payment terms', 'warranty', 'emergency delivery charges', 'approval limits', 'customs duty rates for Singapore imports'] | groundability: payment terms=supported(1.0), warranty=supported(1.0), emergency delivery charges=supported(0.656), approval limits=supported(1.0), customs duty rates for Singapore imports=unsupported(0.177)
+[18:39:59] guard      FLAGGED unsupported: customs duty rates for Singapore imports
+[18:39:59] generator  tools attached: ['csv_lookup', 'calculator', 'current_date']; rejected: ['weather']
+[18:39:59] evalgen    30 cases: answerable=10, ambiguous=6, cross_doc=4, tool=4, out_of_scope=6
+[18:39:59] judge      LLM judge canary: not run (no LLM judge; deterministic only)
+[18:40:00] tournament thorough=0.905 | balanced=0.762 | strict=0.714 -> thorough
+[18:40:00] optimizer  baseline dev=0.905 holdout=0.778 all=0.867
+[18:40:00] optimizer  iter 1: tried [('retrieval.fuzzy_vocab', 0.905)] -> retrieval.fuzzy_vocab dev 0.905->0.905 holdout 0.778->0.889 (reverted (no dev improvement))
+[18:40:00] optimizer  iter 2: tried [('retrieval.min_coverage', 0.857)] -> retrieval.min_coverage dev 0.905->0.857 holdout 0.778->0.778 (reverted (dev regressed))
+[18:40:00] optimizer  iter 3: tried [('retrieval.min_coverage', 0.905)] -> retrieval.min_coverage dev 0.905->0.905 holdout 0.778->0.778 (reverted (no dev improvement))
+[18:40:00] factory    done: final 0.867 (dev 0.905, holdout 0.778) -> runs/ship_spares/agent.json
+
+Agent: runs/ship_spares/agent.json
+Report: runs/ship_spares/report.md

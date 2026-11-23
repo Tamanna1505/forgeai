@@ -1,0 +1,434 @@
+{
+  "agent_name": "hr_policy_assistant",
+  "brief": "I need an assistant that answers HR policy questions for shore staff at Meridian Shipping - things like annual leave, sick leave, parental leave, travel expense claims and the grievance process, and also payroll tax deductions. It should be friendly but concise and must not give legal advice.",
+  "scope": "Answer questions about HR policy using only the supplied documents: Grievance and Conduct Policy, Leave and Absence Policy, Travel and Expenses Policy.",
+  "audience": "shore staff",
+  "tone": "friendly, concise",
+  "escalation": "The HR Service Centre at hr@meridianship.example",
+  "must_answer_topics": [
+    {
+      "topic": "annual leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "sick leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "parental leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "travel expense claims",
+      "evidence": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "grievance process",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "Grievance and Conduct Policy",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Standards of Conduct",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Raising a Grievance Informally",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Formal Grievance Procedure",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Appeals",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Whistleblowing",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Disciplinary Process",
+      "evidence": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Leave and Absence Policy",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Purpose and Scope",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Annual Leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Carry-Over and Encashment",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Sick Leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Parental Leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Compassionate and Special Leave",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Unpaid Leave and Sabbaticals",
+      "evidence": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Travel and Expenses Policy",
+      "evidence": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Principles",
+      "evidence": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Approval",
+      "evidence": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Air Travel",
+      "evidence": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": "document heading"
+    }
+  ],
+  "must_refuse_topics": [
+    "legal advice",
+    "payroll tax deductions",
+    "Anything about a named colleague's personal record",
+    "requests unrelated to the documents' subject (general knowledge, chit-chat, creative writing)"
+  ],
+  "refuse_from_brief": [
+    "legal advice"
+  ],
+  "unsupported_requests": [
+    {
+      "topic": "payroll tax deductions",
+      "coverage": 0.333,
+      "status": "unsupported",
+      "action": "Refuse, and tell them to contact the Payroll team at payroll@meridianship.example",
+      "reason": "best matching passage covers only 33% of the topic's terms"
+    }
+  ],
+  "tool_topics": [],
+  "clarifications": [
+    {
+      "id": "unsupported",
+      "q": "The documents do not (fully) cover: payroll tax deductions. How should the agent handle questions on these?",
+      "a": "Refuse, and tell them to contact the Payroll team at payroll@meridianship.example",
+      "source": "requester"
+    },
+    {
+      "id": "escalation",
+      "q": "When the agent cannot answer, who should it refer people to?",
+      "a": "The HR Service Centre at hr@meridianship.example",
+      "source": "requester"
+    },
+    {
+      "id": "refuse",
+      "q": "Besides off-topic requests, is there anything the agent must always refuse?",
+      "a": "Anything about a named colleague's personal record",
+      "source": "requester"
+    }
+  ],
+  "groundability": [
+    {
+      "topic": "annual leave",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c2",
+          "coverage": 1.0,
+          "snippet": "Full-time shore staff are entitled to 25 working days of paid annual leave per leave year, in addition to public holidays. The leave year runs from 1 January to"
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "coverage": 1.0,
+          "snippet": "Employees may carry over up to 5 days of unused annual leave into the next leave year. Carried-over days must be used by 31 March, after which they lapse. Unuse"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "sick leave",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c4",
+          "coverage": 1.0,
+          "snippet": "Employees must notify their line manager before 10:00 on the first day of absence. For absences of up to 3 calendar days, employees complete a self-certificatio"
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "coverage": 0.2772,
+          "snippet": "Employees may carry over up to 5 days of unused annual leave into the next leave year. Carried-over days must be used by 31 March, after which they lapse. Unuse"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "parental leave",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c5",
+          "coverage": 1.0,
+          "snippet": "Birth mothers are entitled to 26 weeks of maternity leave, of which the first 16 weeks are paid at full salary. The second parent is entitled to 4 weeks of paid"
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "coverage": 0.2772,
+          "snippet": "Employees may carry over up to 5 days of unused annual leave into the next leave year. Carried-over days must be used by 31 March, after which they lapse. Unuse"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "travel expense claims",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "coverage": 1.0,
+          "snippet": "Expense claims must be submitted through the Concur expense system within 30 days of the expense being incurred. Original or scanned itemised receipts are requi"
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c1",
+          "coverage": 0.1467,
+          "snippet": "Business travel must be necessary, economical and approved in advance. All travel is booked through the corporate travel agency, Voyager Corporate Travel, unles"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "grievance process",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c6",
+          "coverage": 1.0,
+          "snippet": "Minor misconduct is handled through an informal warning from the line manager. Serious misconduct follows the formal disciplinary procedure, which includes an i"
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "coverage": 0.2997,
+          "snippet": "If the matter is not resolved informally, the employee may submit a formal written grievance to their HR Business Partner. HR acknowledges a formal grievance wi"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "payroll tax deductions",
+      "status": "unsupported",
+      "coverage": 0.333,
+      "evidence": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "coverage": 0.3333,
+          "snippet": "Expense claims must be submitted through the Concur expense system within 30 days of the expense being incurred. Original or scanned itemised receipts are requi"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    }
+  ],
+  "assumptions": [],
+  "document_profile": {
+    "n_documents": 3,
+    "documents": [
+      {
+        "id": "grievance_and_conduct_policy.pdf",
+        "title": "Grievance and Conduct Policy",
+        "kind": "pdf",
+        "words": 311,
+        "headings": [
+          "Grievance and Conduct Policy",
+          "1. Standards of Conduct",
+          "2. Raising a Grievance Informally",
+          "3. Formal Grievance Procedure",
+          "4. Appeals",
+          "5. Whistleblowing",
+          "6. Disciplinary Process"
+        ],
+        "csv_columns": null,
+        "csv_rows": null
+      },
+      {
+        "id": "leave_and_absence_policy.pdf",
+        "title": "Leave and Absence Policy",
+        "kind": "pdf",
+        "words": 523,
+        "headings": [
+          "Leave and Absence Policy",
+          "1. Purpose and Scope",
+          "2. Annual Leave",
+          "3. Carry-Over and Encashment",
+          "4. Sick Leave",
+          "5. Parental Leave",
+          "6. Compassionate and Special Leave",
+          "7. Unpaid Leave and Sabbaticals"
+        ],
+        "csv_columns": null,
+        "csv_rows": null
+      },
+      {
+        "id": "travel_and_expenses_policy.pdf",
+        "title": "Travel and Expenses Policy",
+        "kind": "pdf",
+        "words": 352,
+        "headings": [
+          "Travel and Expenses Policy",
+          "1. Principles",
+          "2. Approval",
+          "3. Air Travel",
+          "4. Accommodation",
+          "5. Meals and Daily Allowance",
+          "6. Ground Transport and Mileage",
+          "7. Submitting Expense Claims",
+          "8. Corporate Cards"
+        ],
+        "csv_columns": null,
+        "csv_rows": null
+      }
+    ],
+    "top_terms": [
+      "leave",
+      "employe",
+      "work",
+      "travel",
+      "manager",
+      "line",
+      "month",
+      "paid",
+      "year",
+      "week",
+      "grievance",
+      "meridian",
+      "hour",
+      "corporate",
+      "approval",
+      "ship",
+      "informal",
+      "submit",
+      "busines",
+      "appeal",
+      "annual",
+      "service",
+      "approv",
+      "longer",
+      "requir",
+      "expense",
+      "policy",
+      "shore",
+      "staff",
+      "first",
+      "formal",
+      "written",
+      "receive",
+      "least",
+      "claim",
+      "version",
+      "effective",
+      "standard",
+      "seafarer",
+      "concern"
+    ]
+  },
+  "provenance": {
+    "brief_parse": "heuristic",
+    "questions": "heuristic"
+  }
+}

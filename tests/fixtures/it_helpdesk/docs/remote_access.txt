@@ -1,0 +1,13 @@
+Remote Access and VPN Standard
+
+1. VPN Client
+All remote connections to internal systems must use the GlobalConnect VPN client. The VPN disconnects automatically after 12 hours and must be reconnected. Split tunnelling is disabled for security reasons.
+
+2. Multi-Factor Authentication
+Multi-factor authentication is mandatory for VPN, email and the HR portal. Approved methods are the Authenticator app and a hardware security key. SMS codes are no longer accepted since 1 March 2025.
+
+3. Working Abroad
+Employees who need VPN access from outside the home country must register their travel with the Service Desk at least 5 working days before departure. VPN access from sanctioned countries is blocked.
+
+4. Support Hours
+The Service Desk is staffed from 07:00 to 19:00 on working days. Priority 1 incidents are answered within 15 minutes, and Priority 3 requests within 2 working days.

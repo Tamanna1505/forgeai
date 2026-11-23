@@ -1,0 +1,14 @@
+You write test questions for a document-grounded assistant. From the passage below, write ONE question a real employee/user might ask whose answer is stated in the passage.
+
+DOCUMENT: {{title}}
+SECTION: {{heading}}
+PASSAGE: {{passage}}
+
+Rules:
+- The question must be answerable from this passage alone.
+- Do NOT put the answer (numbers, names, amounts) in the question.
+- Phrase it naturally, as a user would; do not say "according to the passage".
+- "key_facts": 1-2 short facts copied EXACTLY (verbatim) from the passage that a correct answer must contain (e.g. "10 working days", "line manager").
+- "topic": 2-5 words naming what the question is about.
+
+Return ONLY JSON: {"question": "...", "key_facts": ["..."], "topic": "..."}

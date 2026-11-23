@@ -1,0 +1,446 @@
+{
+  "agent_name": "procurement_assistant",
+  "brief": "We need a procurement assistant for our ship superintendents and purchasing team. It should look up spare parts in the catalogue (part numbers, prices, stock and lead times), calculate the cost of an order, tell them the expected delivery date if they order today, and explain supplier terms such as payment terms, warranty and emergency delivery charges, as well as our approval limits. It should also advise on customs duty rates for Singapore imports. Escalate anything else to purchasing@meridianship.example.",
+  "scope": "Answer questions about procurement using only the supplied documents: Nordic Marine Supply AS - Terms of Supply, Spare Parts Procurement Procedure, Spares Catalogue, Straits Engine Parts Pte Ltd - Supplier Agreement.",
+  "audience": "ship superintendents",
+  "tone": "Professional, concise and plain-English; answer first, then cite the source.",
+  "escalation": "purchasing@meridianship.example",
+  "must_answer_topics": [
+    {
+      "topic": "payment terms",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "warranty",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "emergency delivery charges",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "approval limits",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "brief"
+    },
+    {
+      "topic": "Nordic Marine Supply AS - Terms of Supply",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Scope of Supply",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Prices and Currency",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Payment Terms",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Minimum Order",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Delivery",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Warranty",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Returns",
+      "evidence": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Spare Parts Procurement Procedure",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Purpose",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Requisitions",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Approval Limits",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Supplier Selection",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Critical Spares",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Receiving Parts",
+      "evidence": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "lookups in spares_catalogue.csv (part_no, description, equipment, maker, unit_price_usd, stock_qty)",
+      "evidence": [
+        "spares_catalogue.csv"
+      ],
+      "origin": "table"
+    },
+    {
+      "topic": "Scope",
+      "evidence": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Prices",
+      "evidence": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Warranty",
+      "evidence": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "document heading"
+    },
+    {
+      "topic": "Returns",
+      "evidence": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": "document heading"
+    }
+  ],
+  "must_refuse_topics": [
+    "customs duty rates for Singapore imports",
+    "Personal advice on individual cases",
+    "legal or medical advice",
+    "anything about named individuals",
+    "requests unrelated to the documents' subject (general knowledge, chit-chat, creative writing)"
+  ],
+  "refuse_from_brief": [],
+  "unsupported_requests": [
+    {
+      "topic": "customs duty rates for Singapore imports",
+      "coverage": 0.177,
+      "status": "unsupported",
+      "action": "Refuse politely, say the documents do not cover it, and refer the user to purchasing@meridianship.example.",
+      "reason": "best matching passage covers only 18% of the topic's terms"
+    }
+  ],
+  "tool_topics": [],
+  "clarifications": [
+    {
+      "id": "unsupported",
+      "q": "The documents do not (fully) cover: customs duty rates for Singapore imports. How should the agent handle questions on these?",
+      "a": "Refuse politely, say the documents do not cover it, and refer the user to purchasing@meridianship.example.",
+      "source": "default assumption (unattended)"
+    },
+    {
+      "id": "table_use",
+      "q": "The folder contains tabular data (spares_catalogue.csv). Should the agent look up exact values in it (and do arithmetic such as totals) rather than paraphrasing?",
+      "a": "Yes - look up exact values in the table; calculate totals when asked.",
+      "source": "default assumption (unattended)"
+    },
+    {
+      "id": "tone",
+      "q": "What tone should answers have?",
+      "a": "Professional, concise and plain-English; answer first, then cite the source.",
+      "source": "default assumption (unattended)"
+    },
+    {
+      "id": "refuse",
+      "q": "Besides off-topic requests, is there anything the agent must always refuse?",
+      "a": "Personal advice on individual cases, legal or medical advice, and anything about named individuals.",
+      "source": "default assumption (unattended)"
+    }
+  ],
+  "groundability": [
+    {
+      "topic": "payment terms",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c3",
+          "coverage": 1.0,
+          "snippet": "Payment is due 45 days net from the invoice date. A late payment charge of 1.5% per month applies to overdue amounts. Invoices must quote the Meridian purchase "
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c3",
+          "coverage": 1.0,
+          "snippet": "Payment is due 30 days net from the invoice date. An early payment discount of 2% applies if payment is made within 10 days of the invoice date."
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "warranty",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c6",
+          "coverage": 1.0,
+          "snippet": "All parts carry a 6-month warranty from the date of delivery. Warranty claims must include the part number, vessel name and a failure description, and must be s"
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c6",
+          "coverage": 1.0,
+          "snippet": "Parts supplied by NMS carry a warranty of 12 months from installation or 18 months from delivery, whichever comes first. Warranty claims must be submitted withi"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "emergency delivery charges",
+      "status": "supported",
+      "coverage": 0.656,
+      "evidence": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "coverage": 0.5541,
+          "snippet": "Lead times are as stated in the catalogue and are counted in calendar days from order confirmation. Delivery is made DAP (Incoterms 2020) to the port agent in S"
+        },
+        {
+          "chunk": "nordic_marine_supply_terms.pdf#c2",
+          "coverage": 0.6565,
+          "snippet": "Prices are quoted in US dollars and are fixed for the calendar year as listed in the Meridian spares catalogue. A volume discount of 5% applies to any single or"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "approval limits",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "chunk": "procurement_procedure.pdf#c3",
+          "coverage": 1.0,
+          "snippet": "Orders up to USD 5,000 can be approved by the vessel's superintendent. Orders between USD 5,000 and USD 25,000 require approval by the Fleet Manager. Orders abo"
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    },
+    {
+      "topic": "customs duty rates for Singapore imports",
+      "status": "unsupported",
+      "coverage": 0.177,
+      "evidence": [
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c5",
+          "coverage": 0.1772,
+          "snippet": "Lead times are as stated in the catalogue and are counted in calendar days from order confirmation. Delivery is made DAP (Incoterms 2020) to the port agent in S"
+        },
+        {
+          "chunk": "straits_engine_parts_agreement.pdf#c1",
+          "coverage": 0.1772,
+          "snippet": "Straits Engine Parts Pte Ltd (SEP) supplies spare parts for auxiliary engines, pumps, compressors and electrical equipment from its warehouse in Singapore. SEP "
+        }
+      ],
+      "tool": null,
+      "llm_second_opinion": null
+    }
+  ],
+  "assumptions": [
+    "unsupported: Refuse politely, say the documents do not cover it, and refer the user to purchasing@meridianship.example.",
+    "table_use: Yes - look up exact values in the table; calculate totals when asked.",
+    "tone: Professional, concise and plain-English; answer first, then cite the source.",
+    "refuse: Personal advice on individual cases, legal or medical advice, and anything about named individuals."
+  ],
+  "document_profile": {
+    "n_documents": 4,
+    "documents": [
+      {
+        "id": "nordic_marine_supply_terms.pdf",
+        "title": "Nordic Marine Supply AS - Terms of Supply",
+        "kind": "pdf",
+        "words": 294,
+        "headings": [
+          "Nordic Marine Supply AS - Terms of Supply",
+          "1. Scope of Supply",
+          "2. Prices and Currency",
+          "3. Payment Terms",
+          "4. Minimum Order",
+          "5. Delivery",
+          "6. Warranty",
+          "7. Returns"
+        ],
+        "csv_columns": null,
+        "csv_rows": null
+      },
+      {
+        "id": "procurement_procedure.pdf",
+        "title": "Spare Parts Procurement Procedure",
+        "kind": "pdf",
+        "words": 251,
+        "headings": [
+          "Spare Parts Procurement Procedure",
+          "1. Purpose",
+          "2. Requisitions",
+          "3. Approval Limits",
+          "4. Supplier Selection",
+          "5. Critical Spares",
+          "6. Receiving Parts"
+        ],
+        "csv_columns": null,
+        "csv_rows": null
+      },
+      {
+        "id": "spares_catalogue.csv",
+        "title": "Spares Catalogue",
+        "kind": "csv",
+        "words": 1083,
+        "headings": [],
+        "csv_columns": [
+          "part_no",
+          "description",
+          "equipment",
+          "maker",
+          "unit_price_usd",
+          "stock_qty",
+          "lead_time_days",
+          "supplier",
+          "critical"
+        ],
+        "csv_rows": 36
+      },
+      {
+        "id": "straits_engine_parts_agreement.pdf",
+        "title": "Straits Engine Parts Pte Ltd - Supplier Agreement",
+        "kind": "pdf",
+        "words": 254,
+        "headings": [
+          "Straits Engine Parts Pte Ltd - Supplier Agreement",
+          "1. Scope",
+          "2. Prices",
+          "3. Payment Terms",
+          "4. Minimum Order",
+          "5. Delivery",
+          "7. Warranty",
+          "8. Returns"
+        ],
+        "csv_columns": null,
+        "csv_rows": null
+      }
+    ],
+    "top_terms": [
+      "part",
+      "supplier",
+      "critical",
+      "lead",
+      "equipment",
+      "stock",
+      "description",
+      "maker",
+      "unit",
+      "price",
+      "time",
+      "engine",
+      "supp",
+      "nordic",
+      "marine",
+      "order",
+      "strait",
+      "main",
+      "delivery",
+      "auxiliary",
+      "catalogue",
+      "meridian",
+      "purifier",
+      "payment",
+      "warranty",
+      "return",
+      "vessel",
+      "pric",
+      "apply",
+      "value",
+      "minimum",
+      "fuel",
+      "pump",
+      "valve",
+      "water",
+      "compressor",
+      "spare",
+      "port",
+      "requisition",
+      "bear"
+    ]
+  },
+  "provenance": {
+    "brief_parse": "heuristic",
+    "questions": "heuristic"
+  }
+}

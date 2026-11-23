@@ -1,0 +1,8 @@
+numpy
+scikit-learn
+pypdf
+pdfplumber
+requests
+jsonschema
+reportlab   # only for demos/synthesize.py
+pytest      # tests

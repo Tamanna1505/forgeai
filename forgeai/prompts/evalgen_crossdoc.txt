@@ -1,0 +1,12 @@
+Write ONE question whose complete answer needs BOTH passages below (from two different documents). A correct answer must contain fact A and fact B.
+
+DOCUMENT A: {{title_a}}
+PASSAGE A: {{passage_a}}
+FACT A: {{fact_a}}
+
+DOCUMENT B: {{title_b}}
+PASSAGE B: {{passage_b}}
+FACT B: {{fact_b}}
+
+Do not include either fact in the question. Phrase it as a single natural user question.
+Return ONLY JSON: {"question": "..."}

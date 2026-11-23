@@ -1,0 +1,27 @@
+[18:39:56] factory    backend=offline model=None available=False
+[18:39:56] intake     3 documents: ['grievance_and_conduct_policy.pdf', 'leave_and_absence_policy.pdf', 'travel_and_expenses_policy.pdf']
+[18:39:57] intake     brief topics: ['annual leave', 'sick leave', 'parental leave', 'travel expense claims', 'grievance process', 'payroll tax deductions'] | groundability: annual leave=supported(1.0), sick leave=supported(1.0), parental leave=supported(1.0), travel expense claims=supported(1.0), grievance process=supported(1.0), payroll tax deductions=unsupported(0.333)
+
+[ForgeAI] The documents do not (fully) cover: payroll tax deductions. How should the agent handle questions on these?
+  (enter = accept default: Refuse politely, say the documents do not cover it, and refer the user to the responsible team.)
+  > Refuse, and tell them to contact the Payroll team at payroll@meridianship.example
+
+[ForgeAI] When the agent cannot answer, who should it refer people to?
+  (enter = accept default: The team that owns these documents (e.g. the relevant department).)
+  > The HR Service Centre at hr@meridianship.example
+
+[ForgeAI] Besides off-topic requests, is there anything the agent must always refuse?
+  (enter = accept default: Personal advice on individual cases, legal or medical advice, and anything about named individuals.)
+  > Anything about a named colleague's personal record
+[18:39:57] guard      FLAGGED unsupported: payroll tax deductions
+[18:39:57] generator  tools attached: []; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']
+[18:39:57] evalgen    30 cases: answerable=14, ambiguous=6, cross_doc=4, out_of_scope=6
+[18:39:57] judge      LLM judge canary: not run (no LLM judge; deterministic only)
+[18:39:58] tournament thorough=0.905 | balanced=0.762 | strict=0.762 -> thorough
+[18:39:58] optimizer  baseline dev=0.905 holdout=0.889 all=0.9
+[18:39:58] optimizer  iter 1: tried [('retrieval.fuzzy_vocab', 1.0)] -> retrieval.fuzzy_vocab dev 0.905->1.0 holdout 0.889->0.889 (kept)
+[18:39:58] optimizer  no dev failures left; stopping
+[18:39:58] factory    done: final 0.967 (dev 1.0, holdout 0.889) -> runs/hr_policy/agent.json
+
+Agent: runs/hr_policy/agent.json
+Report: runs/hr_policy/report.md

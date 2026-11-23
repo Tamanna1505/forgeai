@@ -1,0 +1,5 @@
+Rewrite this question the way a hurried user would type it: vague, informal, maybe a typo, missing the document name. It must still be about the same thing and must NOT contain the answer.
+
+QUESTION: {{question}}
+
+Return ONLY JSON: {"question": "..."}

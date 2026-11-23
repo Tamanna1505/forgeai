@@ -1,0 +1,136 @@
+[
+  {
+    "iteration": 0,
+    "label": "baseline",
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "extractive": 21,
+        "gate": 7,
+        "refusal-rule": 2
+      },
+      "pass_rate": 0.9,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.889,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.5
+        },
+        "answerable": {
+          "n": 14,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 1.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.125,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 1.0,
+      "mean_fact_score": 0.875
+    },
+    "changes": [],
+    "failures": {
+      "wrong_refusal": 3
+    }
+  },
+  {
+    "iteration": 1,
+    "label": "kept",
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "change": {
+          "path": "retrieval.fuzzy_vocab",
+          "old": false,
+          "new": true
+        },
+        "why": "answerable questions refused because misspelt terms ['decebmer', 'inucr', 'remind', 'time'] miss the corpus vocabulary and depress coverage; map them to the closest corpus words",
+        "addressed": [
+          "amb-02",
+          "amb-04"
+        ]
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.fuzzy_vocab",
+        "new": true,
+        "dev_pass_rate": 1.0
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.889,
+      "pass_rate": 0.9
+    },
+    "score_after": {
+      "dev_pass_rate": 1.0,
+      "holdout_pass_rate": 0.889,
+      "pass_rate": 0.967
+    },
+    "flips": {
+      "fixed": [
+        "amb-02",
+        "amb-04"
+      ],
+      "broken": []
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "extractive": 23,
+        "gate": 5,
+        "refusal-rule": 2
+      },
+      "pass_rate": 0.967,
+      "dev_pass_rate": 1.0,
+      "holdout_pass_rate": 0.889,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.833
+        },
+        "answerable": {
+          "n": 14,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 1.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.042,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 1.0,
+      "mean_fact_score": 0.958
+    },
+    "failures": {
+      "wrong_refusal": 1
+    },
+    "budget": {
+      "tokens": 0,
+      "llm_calls": 0,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 1.89,
+      "max_tokens": null,
+      "max_seconds": null,
+      "by_stage": {}
+    }
+  }
+]

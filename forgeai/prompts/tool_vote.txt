@@ -1,0 +1,12 @@
+Choose the tools an assistant needs. Attach a tool ONLY if the brief or requirements clearly need its capability. Attaching an unnecessary tool is a defect (for example, an HR policy assistant must not get a weather tool). Having no tools is a perfectly good answer.
+
+BRIEF:
+{{brief}}
+
+REQUIREMENTS:
+{{requirements}}
+
+AVAILABLE TOOLS:
+{{tools}}
+
+Return ONLY JSON: {"tools": ["tool_name", ...], "why": "one sentence per chosen tool"}

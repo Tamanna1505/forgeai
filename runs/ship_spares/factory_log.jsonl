@@ -1,0 +1,13 @@
+{"t": "18:39:58", "stage": "factory", "msg": "backend=offline model=None available=False"}
+{"t": "18:39:58", "stage": "intake", "msg": "4 documents: ['nordic_marine_supply_terms.pdf', 'procurement_procedure.pdf', 'spares_catalogue.csv', 'straits_engine_parts_agreement.pdf']"}
+{"t": "18:39:59", "stage": "intake", "msg": "brief topics: ['payment terms', 'warranty', 'emergency delivery charges', 'approval limits', 'customs duty rates for Singapore imports'] | groundability: payment terms=supported(1.0), warranty=supported(1.0), emergency delivery charges=supported(0.656), approval limits=supported(1.0), customs duty rates for Singapore imports=unsupported(0.177)"}
+{"t": "18:39:59", "stage": "guard", "msg": "FLAGGED unsupported: customs duty rates for Singapore imports"}
+{"t": "18:39:59", "stage": "generator", "msg": "tools attached: ['csv_lookup', 'calculator', 'current_date']; rejected: ['weather']"}
+{"t": "18:39:59", "stage": "evalgen", "msg": "30 cases: answerable=10, ambiguous=6, cross_doc=4, tool=4, out_of_scope=6"}
+{"t": "18:39:59", "stage": "judge", "msg": "LLM judge canary: not run (no LLM judge; deterministic only)"}
+{"t": "18:40:00", "stage": "tournament", "msg": "thorough=0.905 | balanced=0.762 | strict=0.714 -> thorough"}
+{"t": "18:40:00", "stage": "optimizer", "msg": "baseline dev=0.905 holdout=0.778 all=0.867"}
+{"t": "18:40:00", "stage": "optimizer", "msg": "iter 1: tried [('retrieval.fuzzy_vocab', 0.905)] -> retrieval.fuzzy_vocab dev 0.905->0.905 holdout 0.778->0.889 (reverted (no dev improvement))"}
+{"t": "18:40:00", "stage": "optimizer", "msg": "iter 2: tried [('retrieval.min_coverage', 0.857)] -> retrieval.min_coverage dev 0.905->0.857 holdout 0.778->0.778 (reverted (dev regressed))"}
+{"t": "18:40:00", "stage": "optimizer", "msg": "iter 3: tried [('retrieval.min_coverage', 0.905)] -> retrieval.min_coverage dev 0.905->0.905 holdout 0.778->0.778 (reverted (no dev improvement))"}
+{"t": "18:40:00", "stage": "factory", "msg": "done: final 0.867 (dev 0.905, holdout 0.778) -> runs/ship_spares/agent.json"}

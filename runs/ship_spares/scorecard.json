@@ -1,0 +1,120 @@
+{
+  "final": {
+    "n": 30,
+    "answer_engines": {
+      "gate": 9,
+      "extractive": 21
+    },
+    "pass_rate": 0.867,
+    "dev_pass_rate": 0.905,
+    "holdout_pass_rate": 0.778,
+    "by_type": {
+      "ambiguous": {
+        "n": 6,
+        "pass_rate": 0.5
+      },
+      "answerable": {
+        "n": 10,
+        "pass_rate": 1.0
+      },
+      "cross_doc": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "out_of_scope": {
+        "n": 6,
+        "pass_rate": 1.0
+      },
+      "tool": {
+        "n": 4,
+        "pass_rate": 0.75
+      }
+    },
+    "refusal_accuracy_oos": 1.0,
+    "false_refusal_rate": 0.125,
+    "grounded_rate_when_answering": 1.0,
+    "precision_when_answering": 0.952,
+    "mean_fact_score": 0.875
+  },
+  "per_iteration": [
+    {
+      "iteration": 0,
+      "label": "baseline",
+      "pass_rate": 0.867,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "failures": {
+        "wrong_refusal": 3,
+        "prompt_defect": 1
+      }
+    },
+    {
+      "iteration": 1,
+      "label": "reverted (no dev improvement)",
+      "pass_rate": 0.9,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.889,
+      "failures": {
+        "wrong_refusal": 2,
+        "prompt_defect": 1
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "reverted (dev regressed)",
+      "pass_rate": 0.833,
+      "dev_pass_rate": 0.857,
+      "holdout_pass_rate": 0.778,
+      "failures": {
+        "prompt_defect": 5
+      }
+    },
+    {
+      "iteration": 3,
+      "label": "reverted (no dev improvement)",
+      "pass_rate": 0.867,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "failures": {
+        "wrong_refusal": 3,
+        "prompt_defect": 1
+      }
+    }
+  ],
+  "budget": {
+    "tokens": 0,
+    "llm_calls": 0,
+    "fallbacks_to_heuristic": 0,
+    "calls_denied_by_budget": 0,
+    "elapsed_s": 2.02,
+    "max_tokens": null,
+    "max_seconds": null,
+    "by_stage": {}
+  },
+  "backends": {
+    "worker": {
+      "backend": "offline",
+      "model": null,
+      "base_url": null,
+      "role": "worker",
+      "available": false
+    },
+    "agent": {
+      "backend": "offline",
+      "model": null,
+      "base_url": null,
+      "role": "agent",
+      "available": false
+    },
+    "judge": {
+      "backend": "offline",
+      "model": null,
+      "base_url": null,
+      "role": "judge",
+      "available": false
+    }
+  },
+  "judge_canary": {
+    "status": "not run (no LLM judge; deterministic only)"
+  }
+}

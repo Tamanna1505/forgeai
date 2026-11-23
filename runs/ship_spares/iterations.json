@@ -1,0 +1,360 @@
+[
+  {
+    "iteration": 0,
+    "label": "baseline",
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "gate": 9,
+        "extractive": 21
+      },
+      "pass_rate": 0.867,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.5
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 1.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 0.75
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.125,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 0.952,
+      "mean_fact_score": 0.875
+    },
+    "changes": [],
+    "failures": {
+      "wrong_refusal": 3,
+      "prompt_defect": 1
+    }
+  },
+  {
+    "iteration": 1,
+    "label": "reverted (no dev improvement)",
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "change": {
+          "path": "retrieval.fuzzy_vocab",
+          "old": false,
+          "new": true
+        },
+        "why": "answerable questions refused because misspelt terms ['docuemnt'] miss the corpus vocabulary and depress coverage; map them to the closest corpus words",
+        "addressed": [
+          "amb-01",
+          "amb-05"
+        ]
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.fuzzy_vocab",
+        "new": true,
+        "dev_pass_rate": 0.905
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.867
+    },
+    "score_after": {
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.889,
+      "pass_rate": 0.9
+    },
+    "flips": {
+      "fixed": [
+        "amb-06"
+      ],
+      "broken": []
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "gate": 8,
+        "extractive": 22
+      },
+      "pass_rate": 0.9,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.889,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 1.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 0.75
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.083,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 0.955,
+      "mean_fact_score": 0.917
+    },
+    "failures": {
+      "wrong_refusal": 2,
+      "prompt_defect": 1
+    },
+    "budget": {
+      "tokens": 0,
+      "llm_calls": 0,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 1.69,
+      "max_tokens": null,
+      "max_seconds": null,
+      "by_stage": {}
+    }
+  },
+  {
+    "iteration": 2,
+    "label": "reverted (dev regressed)",
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "change": {
+          "path": "retrieval.min_coverage",
+          "old": 0.5,
+          "new": 0.233
+        },
+        "why": "2 over-refusal(s) / 0 under-refusal(s): answerability threshold re-calibrated on the dev coverage distribution to best separate answerable from out-of-scope",
+        "addressed": [
+          "amb-01",
+          "amb-05"
+        ],
+        "evidence": {
+          "answerable_covs": [
+            0.288,
+            0.3122,
+            0.3648,
+            0.5154,
+            0.5416,
+            0.6871,
+            0.7348,
+            0.7614,
+            0.7943,
+            0.8505,
+            0.8841,
+            0.9122,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "oos_covs": [
+            0.0,
+            0.0,
+            0.0326,
+            0.1772
+          ]
+        }
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.min_coverage",
+        "new": 0.233,
+        "dev_pass_rate": 0.857
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.867
+    },
+    "score_after": {
+      "dev_pass_rate": 0.857,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.833
+    },
+    "flips": {
+      "fixed": [
+        "amb-06"
+      ],
+      "broken": [
+        "cro-03",
+        "cro-04"
+      ]
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "extractive": 24,
+        "gate": 6
+      },
+      "pass_rate": 0.833,
+      "dev_pass_rate": 0.857,
+      "holdout_pass_rate": 0.778,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 0.5
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 0.75
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.0,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 0.792,
+      "mean_fact_score": 0.917
+    },
+    "failures": {
+      "prompt_defect": 5
+    },
+    "budget": {
+      "tokens": 0,
+      "llm_calls": 0,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 1.86,
+      "max_tokens": null,
+      "max_seconds": null,
+      "by_stage": {}
+    }
+  },
+  {
+    "iteration": 3,
+    "label": "reverted (no dev improvement)",
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "change": {
+          "path": "retrieval.min_coverage",
+          "old": 0.5,
+          "new": 0.45
+        },
+        "why": "nudge the answerability gate down to admit answerable questions phrased differently",
+        "addressed": [
+          "amb-01",
+          "amb-05"
+        ]
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.min_coverage",
+        "new": 0.45,
+        "dev_pass_rate": 0.905
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.867
+    },
+    "score_after": {
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.867
+    },
+    "flips": {
+      "fixed": [],
+      "broken": []
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "gate": 9,
+        "extractive": 21
+      },
+      "pass_rate": 0.867,
+      "dev_pass_rate": 0.905,
+      "holdout_pass_rate": 0.778,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.5
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 1.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 0.75
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.125,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 0.952,
+      "mean_fact_score": 0.875
+    },
+    "failures": {
+      "wrong_refusal": 3,
+      "prompt_defect": 1
+    },
+    "budget": {
+      "tokens": 0,
+      "llm_calls": 0,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 2.02,
+      "max_tokens": null,
+      "max_seconds": null,
+      "by_stage": {}
+    }
+  }
+]

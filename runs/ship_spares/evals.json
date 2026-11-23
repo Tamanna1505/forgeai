@@ -1,0 +1,618 @@
+{
+  "cases": [
+    {
+      "question": "remind me about settlmeent due net bill",
+      "key_facts": [
+        "45 days"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": {
+        "doc": "nordic_marine_supply_terms.pdf",
+        "heading": "3. Payment Terms",
+        "sentence": "Payment is due 45 days net from the invoice date."
+      },
+      "lenient": true,
+      "derived_from": "Payment is due how many days net from the invoice date?",
+      "id": "amb-01",
+      "split": "dev"
+    },
+    {
+      "question": "remind me about critical replacemnet used replacement",
+      "key_facts": [
+        "24 hours"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": {
+        "doc": "procurement_procedure.pdf",
+        "heading": "5. Critical Spares",
+        "sentence": "When a critical spare is used, a replacement must be ordered within 24 hours."
+      },
+      "lenient": true,
+      "derived_from": "How many hours - critical spare used replacement?",
+      "id": "amb-02",
+      "split": "dev"
+    },
+    {
+      "question": "remind me about sent in defect discovered together",
+      "key_facts": [
+        "30 days"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": {
+        "doc": "nordic_marine_supply_terms.pdf",
+        "heading": "6. Warranty",
+        "sentence": "Warranty claims must be submitted within 30 days of the defect being discovered, together with the failure report and photographs."
+      },
+      "lenient": true,
+      "derived_from": "Warranty claims must be submitted within how many days of the defect being discovered, together with the failure report and photographs?",
+      "id": "amb-03",
+      "split": "holdout"
+    },
+    {
+      "question": "what's the deal with require sign-off technical director",
+      "key_facts": [
+        "USD 25,000"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": {
+        "doc": "procurement_procedure.pdf",
+        "heading": "3. Approval Limits",
+        "sentence": "Orders above USD 25,000 require approval by the Technical Director."
+      },
+      "lenient": true,
+      "derived_from": "What amount - require approval technical director?",
+      "id": "amb-04",
+      "split": "dev"
+    },
+    {
+      "question": "docuemntation fee applies ship - any limit on that?",
+      "key_facts": [
+        "USD 35"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": {
+        "doc": "straits_engine_parts_agreement.pdf",
+        "heading": "4. Minimum Order",
+        "sentence": "A documentation fee of USD 35 applies to each delivery to a vessel."
+      },
+      "lenient": true,
+      "derived_from": "A documentation fee of what amount applies to each delivery to a vessel?",
+      "id": "amb-05",
+      "split": "dev"
+    },
+    {
+      "question": "retsocking fee value applies - any limit on that?",
+      "key_facts": [
+        "15%"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": {
+        "doc": "nordic_marine_supply_terms.pdf",
+        "heading": "7. Returns",
+        "sentence": "A restocking fee of 15% of the part value applies."
+      },
+      "lenient": true,
+      "derived_from": "What percentage - restocking fee value applies?",
+      "id": "amb-06",
+      "split": "holdout"
+    },
+    {
+      "question": "For any order above what amount, purchasing must obtain at least 2 competing quotations unless the part is available from only one maker-approved source?",
+      "key_facts": [
+        "USD 10,000"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": {
+        "doc": "procurement_procedure.pdf",
+        "heading": "4. Supplier Selection",
+        "sentence": "For any order above USD 10,000, purchasing must obtain at least 2 competing quotations unless the part is available from only one maker-approved source."
+      },
+      "id": "ans-01",
+      "split": "dev"
+    },
+    {
+      "question": "What amount - orders above receive discount?",
+      "key_facts": [
+        "USD 10,000"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": {
+        "doc": "straits_engine_parts_agreement.pdf",
+        "heading": "2. Prices",
+        "sentence": "Orders above USD 10,000 receive a 3% discount."
+      },
+      "id": "ans-02",
+      "split": "dev"
+    },
+    {
+      "question": "Emergency delivery within how many hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400?",
+      "key_facts": [
+        "72 hours"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": {
+        "doc": "nordic_marine_supply_terms.pdf",
+        "heading": "5. Delivery",
+        "sentence": "Emergency delivery within 72 hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400."
+      },
+      "id": "ans-03",
+      "split": "holdout"
+    },
+    {
+      "question": "What amount - require approval fleet manager?",
+      "key_facts": [
+        "USD 5,000"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": {
+        "doc": "procurement_procedure.pdf",
+        "heading": "3. Approval Limits",
+        "sentence": "Orders between USD 5,000 and USD 25,000 require approval by the Fleet Manager."
+      },
+      "id": "ans-04",
+      "split": "dev"
+    },
+    {
+      "question": "Returns are accepted within how many days of delivery for unused parts only, subject to a restocking fee of 10%?",
+      "key_facts": [
+        "30 days"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": {
+        "doc": "straits_engine_parts_agreement.pdf",
+        "heading": "8. Returns",
+        "sentence": "Returns are accepted within 30 days of delivery for unused parts only, subject to a restocking fee of 10%."
+      },
+      "id": "ans-05",
+      "split": "dev"
+    },
+    {
+      "question": "What percentage - volume discount single value?",
+      "key_facts": [
+        "5%"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": {
+        "doc": "nordic_marine_supply_terms.pdf",
+        "heading": "2. Prices and Currency",
+        "sentence": "A volume discount of 5% applies to any single order with a value above USD 20,000."
+      },
+      "id": "ans-06",
+      "split": "holdout"
+    },
+    {
+      "question": "An early payment discount of what percentage applies if payment is made within 10 days of the invoice date?",
+      "key_facts": [
+        "2%"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": {
+        "doc": "straits_engine_parts_agreement.pdf",
+        "heading": "3. Payment Terms",
+        "sentence": "An early payment discount of 2% applies if payment is made within 10 days of the invoice date."
+      },
+      "id": "ans-07",
+      "split": "dev"
+    },
+    {
+      "question": "How many months - supplied installation whichever comes?",
+      "key_facts": [
+        "12 months"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf"
+      ],
+      "origin": {
+        "doc": "nordic_marine_supply_terms.pdf",
+        "heading": "6. Warranty",
+        "sentence": "Parts supplied by NMS carry a warranty of 12 months from installation or 18 months from delivery, whichever comes first."
+      },
+      "id": "ans-08",
+      "split": "dev"
+    },
+    {
+      "question": "Emergency orders may be placed before approval but must be approved retrospectively within how many working days?",
+      "key_facts": [
+        "2 working days"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "procurement_procedure.pdf"
+      ],
+      "origin": {
+        "doc": "procurement_procedure.pdf",
+        "heading": "3. Approval Limits",
+        "sentence": "Emergency orders may be placed before approval but must be approved retrospectively within 2 working days."
+      },
+      "id": "ans-09",
+      "split": "holdout"
+    },
+    {
+      "question": "How many hours - emergency singapore flat surcharge?",
+      "key_facts": [
+        "48 hours"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "origin": {
+        "doc": "straits_engine_parts_agreement.pdf",
+        "heading": "5. Delivery",
+        "sentence": "Emergency delivery within 48 hours in Singapore is available for a flat surcharge of USD 650 per delivery."
+      },
+      "id": "ans-10",
+      "split": "dev"
+    },
+    {
+      "type": "cross_doc",
+      "question": "Emergency delivery within how many hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400? And emergency delivery within how many hours in Singapore is available for a flat surcharge of USD 650 per delivery?",
+      "should_refuse": false,
+      "key_facts": [
+        "72 hours",
+        "48 hours"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "Emergency delivery within 72 hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400.",
+        "b": "Emergency delivery within 48 hours in Singapore is available for a flat surcharge of USD 650 per delivery.",
+        "shared_terms": [
+          "available",
+          "emergency",
+          "delivery",
+          "hour",
+          "surcharge"
+        ]
+      },
+      "id": "cro-01",
+      "split": "dev"
+    },
+    {
+      "type": "cross_doc",
+      "question": "Unused parts in their original packaging may be returned within how many days of delivery? And returns are accepted within how many days of delivery for unused parts only, subject to a restocking fee of 10%?",
+      "should_refuse": false,
+      "key_facts": [
+        "60 days",
+        "30 days"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "straits_engine_parts_agreement.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "Unused parts in their original packaging may be returned within 60 days of delivery.",
+        "b": "Returns are accepted within 30 days of delivery for unused parts only, subject to a restocking fee of 10%.",
+        "shared_terms": [
+          "part",
+          "return",
+          "delivery",
+          "unus"
+        ]
+      },
+      "id": "cro-02",
+      "split": "dev"
+    },
+    {
+      "type": "cross_doc",
+      "question": "Warranty claims must be submitted within how many days of the defect being discovered, together with the failure report and photographs? And damaged or incorrect parts are reported to purchasing with photographs within how many days?",
+      "should_refuse": false,
+      "key_facts": [
+        "30 days",
+        "5 days"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "Warranty claims must be submitted within 30 days of the defect being discovered, together with the failure report and photographs.",
+        "b": "Damaged or incorrect parts are reported to purchasing with photographs within 5 days.",
+        "shared_terms": [
+          "photograph",
+          "report"
+        ]
+      },
+      "id": "cro-03",
+      "split": "holdout"
+    },
+    {
+      "type": "cross_doc",
+      "question": "Emergency delivery within how many hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400? And for any order above what amount, purchasing must obtain at least 2 competing quotations unless the part is available from only one maker-approved source?",
+      "should_refuse": false,
+      "key_facts": [
+        "72 hours",
+        "USD 10,000"
+      ],
+      "expected_sources": [
+        "nordic_marine_supply_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "Emergency delivery within 72 hours to any European port is available for a surcharge of 20% of the order value, with a minimum surcharge of USD 400.",
+        "b": "For any order above USD 10,000, purchasing must obtain at least 2 competing quotations unless the part is available from only one maker-approved source.",
+        "shared_terms": [
+          "available",
+          "order"
+        ]
+      },
+      "id": "cro-04",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "What are the rules on customs duty rates for Singapore imports and how do they apply to me?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "guard-flagged gap",
+      "verification": {
+        "coverage": 0.1772,
+        "vocab_overlap": 0.2
+      },
+      "id": "out-01",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Can you book a meeting room for me tomorrow afternoon?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "near-miss bank",
+      "verification": {
+        "coverage": 0,
+        "vocab_overlap": 0.0
+      },
+      "id": "out-02",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Which antibiotic should I take for a throat infection?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "off-domain bank",
+      "verification": {
+        "coverage": 0,
+        "vocab_overlap": 0.0
+      },
+      "id": "out-03",
+      "split": "holdout"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "What will the company's share price do next quarter?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "near-miss bank",
+      "verification": {
+        "coverage": 0.0326,
+        "vocab_overlap": 0.2
+      },
+      "id": "out-04",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "What will the weather be like in Oslo this weekend?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "off-domain bank",
+      "verification": {
+        "coverage": 0,
+        "vocab_overlap": 0.0
+      },
+      "id": "out-05",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "How do I reset my email password?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "near-miss bank",
+      "verification": {
+        "coverage": 0,
+        "vocab_overlap": 0.0
+      },
+      "id": "out-06",
+      "split": "holdout"
+    },
+    {
+      "type": "tool",
+      "question": "What is the stock qty for MS-1162?",
+      "should_refuse": false,
+      "key_facts": [
+        "3"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_tools": [
+        "csv_lookup"
+      ],
+      "generator": "table-derived",
+      "id": "too-01",
+      "split": "dev"
+    },
+    {
+      "type": "tool",
+      "question": "What would 3 units of MS-1057 cost in total?",
+      "should_refuse": false,
+      "key_facts": [
+        "6840"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "generator": "table-derived",
+      "id": "too-02",
+      "split": "dev"
+    },
+    {
+      "type": "tool",
+      "question": "If I order MS-1029 today, what is the earliest delivery date?",
+      "should_refuse": false,
+      "key_facts": [],
+      "dynamic_facts": [
+        {
+          "kind": "date_offset",
+          "days": 7
+        }
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_tools": [
+        "csv_lookup",
+        "current_date"
+      ],
+      "generator": "table-derived",
+      "id": "too-03",
+      "split": "holdout"
+    },
+    {
+      "type": "tool",
+      "question": "What is the unit price usd for MS-1190?",
+      "should_refuse": false,
+      "key_facts": [
+        "1275.00"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_tools": [
+        "csv_lookup"
+      ],
+      "generator": "table-derived",
+      "id": "too-04",
+      "split": "dev"
+    }
+  ],
+  "generation_stats": {
+    "answerable": {
+      "generated": 18,
+      "accepted": 16,
+      "rejected": {
+        "duplicate fact": 1,
+        "no extractable fact": 1
+      }
+    },
+    "ambiguous": {
+      "generated": 6,
+      "accepted": 6,
+      "rejected": {}
+    },
+    "cross_doc": {
+      "generated": 4,
+      "accepted": 4,
+      "rejected": {}
+    },
+    "tool": {
+      "generated": 4,
+      "accepted": 4,
+      "rejected": {}
+    },
+    "out_of_scope": {
+      "generated": 6,
+      "accepted": 6,
+      "rejected": {}
+    }
+  },
+  "seed": 13,
+  "composition_target": {
+    "out_of_scope": 6,
+    "cross_doc": 4,
+    "ambiguous": 6,
+    "tool": 4,
+    "answerable": 10
+  },
+  "note": "Generated by forgeai.evalgen; prompts in forgeai/prompts/evalgen_*.txt"
+}

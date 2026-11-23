@@ -1,0 +1,173 @@
+{
+  "forgeai_version": "1.0",
+  "name": "procurement_assistant",
+  "created": "2026-11-23T18:39:59",
+  "description": "Answer questions about procurement using only the supplied documents: Nordic Marine Supply AS - Terms of Supply, Spare Parts Procurement Procedure, Spares Catalogue, Straits Engine Parts Pte Ltd - Supplier Agreement.",
+  "audience": "ship superintendents",
+  "system_prompt": "You are procurement assistant, an assistant for ship superintendents.\nAnswer questions about procurement using only the supplied documents: Nordic Marine Supply AS - Terms of Supply, Spare Parts Procurement Procedure, Spares Catalogue, Straits Engine Parts Pte Ltd - Supplier Agreement.\nTone: Professional, concise and plain-English; answer first, then cite the source..\n\nRules:\n1. Answer ONLY from the CONTEXT passages and TOOL RESULTS supplied with each question. Never use outside knowledge.\n2. If the context does not contain the answer, or the request is out of scope, set \"refused\": true and give the refusal message. Refusal message: \"I can't find that in the documents I have. Please contact purchasing@meridianship.example.\"\n3. Always refuse: customs duty rates for Singapore imports; Personal advice on individual cases; legal or medical advice; anything about named individuals; requests unrelated to the documents' subject (general knowledge, chit-chat, creative writing).\n4. List every document you used in \"citations\" (source = document id).\n5. Quote numbers, amounts, dates, limits and names exactly as written in the context; never round or convert them.\n6. Lead with the direct answer. Use at most 5 sentences.\n7. When the question spans several documents, answer each part and cite each document.\n\nTools available (call only when needed):\n- csv_lookup: Look up rows in a structured CSV table by identifier or name (exact values such as part numbers, prices, stock levels, lead times).\n- calculator: Evaluate an arithmetic expression exactly (totals, quantities x unit price, discounts, pro-rata amounts).\n- current_date: Today's date, optionally offset by N days (for deadlines, lead times, expiry).\n\nReply with a single JSON object that follows the output contract. Fields: answer, citations[{source, chunk, quote}], refused, refusal_reason, tool_calls, confidence.",
+  "knowledge": {
+    "dir": "knowledge",
+    "documents": [
+      {
+        "id": "nordic_marine_supply_terms.pdf",
+        "title": "Nordic Marine Supply AS - Terms of Supply",
+        "kind": "pdf",
+        "sha256": "ee3ce5a8f62ceb1209a2da5fb31470683b73c660c71aa7e7ebfc1319bf417abe"
+      },
+      {
+        "id": "procurement_procedure.pdf",
+        "title": "Spare Parts Procurement Procedure",
+        "kind": "pdf",
+        "sha256": "ce279825f337f853df0af0ba1010c383302113618578c490e07ef8852b6f9fa5"
+      },
+      {
+        "id": "spares_catalogue.csv",
+        "title": "Spares Catalogue",
+        "kind": "csv",
+        "sha256": "419d6796fbe9ce29c0fe4f114f1c85865860ef0b97bf8fb04543f9d2a61c3d31"
+      },
+      {
+        "id": "straits_engine_parts_agreement.pdf",
+        "title": "Straits Engine Parts Pte Ltd - Supplier Agreement",
+        "kind": "pdf",
+        "sha256": "2fe17ae83af1c30ef334ce581e8201efeea3c656c2e22cdbcc3a0fd8b6d0d5bc"
+      }
+    ]
+  },
+  "retrieval": {
+    "chunk_strategy": "section",
+    "chunk_size": 80,
+    "chunk_overlap": 20,
+    "csv_rows_per_chunk": 1,
+    "top_k": 7,
+    "hybrid_alpha": 0.6,
+    "min_coverage": 0.5,
+    "query_expansions": {},
+    "oov_guard": false,
+    "rationale": "median section length 31 words over 23 sections -> section-aware chunks of ~80 words, 25% overlap"
+  },
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "config": {
+        "file": "spares_catalogue.csv"
+      },
+      "reason": "brief/requirements signal: catalogue, stock, spares, look up; table data: spares_catalogue.csv",
+      "llm_vote": null
+    },
+    {
+      "name": "calculator",
+      "config": {},
+      "reason": "brief/requirements signal: calculate, totals, cost of",
+      "llm_vote": null
+    },
+    {
+      "name": "current_date",
+      "config": {},
+      "reason": "brief/requirements signal: today, delivery date",
+      "llm_vote": null
+    }
+  ],
+  "tools_rejected": [
+    {
+      "name": "weather",
+      "reason": "no brief/requirements signal for this capability",
+      "llm_vote": null
+    }
+  ],
+  "policies": {
+    "require_citations": true,
+    "strict_grounding": true,
+    "max_sentences": 5,
+    "multi_source": true,
+    "refusal_message": "I can't find that in the documents I have. Please contact purchasing@meridianship.example.",
+    "refusal_rules": [
+      {
+        "topic": "legal or medical advice",
+        "all_terms": [
+          "legal",
+          "medical",
+          "advice"
+        ],
+        "origin": "brief / requester"
+      },
+      {
+        "topic": "anything about named individuals",
+        "all_terms": [
+          "nam",
+          "individual"
+        ],
+        "origin": "brief / requester"
+      }
+    ],
+    "prompt_patches": []
+  },
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "answer",
+      "citations",
+      "refused"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "answer": {
+        "type": "string",
+        "minLength": 1
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "source"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "chunk": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "refused": {
+        "type": "boolean"
+      },
+      "refusal_reason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tool_calls": {
+        "type": "array"
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "rules": [
+      "If refused is false, citations must list at least one document id or tool that supports the answer.",
+      "Every number in the answer must appear in the retrieved context or a tool result.",
+      "If refused is true, answer contains the refusal message and citations may be empty."
+    ]
+  },
+  "runtime_model": {
+    "backend": "offline",
+    "model": null,
+    "base_url": null,
+    "role": "agent",
+    "available": false
+  },
+  "provenance": {
+    "system_prompt": "template",
+    "variant": "thorough"
+  }
+}

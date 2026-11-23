@@ -1,0 +1,14 @@
+A requester wants an assistant that can answer questions about the topic below, using ONLY the passages shown (they are the best matches from the document folder).
+
+TOPIC: {{topic}}
+
+PASSAGES:
+{{passages}}
+
+Could an assistant answer typical questions about this topic using only these passages, without outside knowledge?
+- "yes": the passages state the relevant rules/facts for this topic.
+- "partial": they mention it but leave out what people would usually ask.
+- "no": they are about something else, or only share words with the topic.
+
+Be strict: shared vocabulary is not coverage.
+Return ONLY JSON: {"verdict": "yes" | "partial" | "no", "reason": "one sentence"}

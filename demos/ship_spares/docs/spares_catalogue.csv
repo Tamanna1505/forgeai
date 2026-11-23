@@ -1,0 +1,37 @@
+part_no,description,equipment,maker,unit_price_usd,stock_qty,lead_time_days,supplier,critical
+MS-1001,Fuel injector nozzle,Main engine,MAN B&W,412.50,4,14,Nordic Marine Supply,yes
+MS-1008,Fuel pump plunger and barrel,Main engine,MAN B&W,2875.00,20,21,Nordic Marine Supply,yes
+MS-1015,Exhaust valve spindle,Main engine,MAN B&W,6420.00,2,7,Nordic Marine Supply,yes
+MS-1022,Cylinder liner O-ring set,Main engine,MAN B&W,186.40,17,42,Nordic Marine Supply,no
+MS-1029,Piston ring set,Main engine,MAN B&W,3150.00,11,7,Nordic Marine Supply,yes
+MS-1036,Starting air valve,Main engine,MAN B&W,1940.00,1,28,Nordic Marine Supply,yes
+MS-1043,Turbocharger bearing kit,Turbocharger,ABB,5210.00,6,28,Nordic Marine Supply,yes
+MS-1050,Turbocharger air filter element,Turbocharger,ABB,365.00,2,7,Nordic Marine Supply,no
+MS-1057,Main bearing shell,Main engine,MAN B&W,2280.00,13,21,Nordic Marine Supply,no
+MS-1064,Cylinder head gasket,Auxiliary engine,Yanmar,148.75,7,3,Straits Engine Parts,no
+MS-1071,Connecting rod bearing,Auxiliary engine,Yanmar,322.00,17,3,Straits Engine Parts,no
+MS-1078,Fuel filter cartridge,Auxiliary engine,Yanmar,46.20,1,10,Straits Engine Parts,no
+MS-1085,Lube oil filter element,Auxiliary engine,Yanmar,58.90,3,14,Straits Engine Parts,no
+MS-1092,Thermostat valve,Auxiliary engine,Yanmar,274.00,20,5,Straits Engine Parts,no
+MS-1099,Governor actuator,Auxiliary engine,Woodward,4680.00,1,14,Straits Engine Parts,yes
+MS-1106,Purifier bowl seal ring,Fuel oil purifier,Alfa Laval,92.30,18,28,Nordic Marine Supply,no
+MS-1113,Purifier gravity disc,Fuel oil purifier,Alfa Laval,215.00,1,21,Nordic Marine Supply,no
+MS-1120,Purifier vertical shaft bearing,Fuel oil purifier,Alfa Laval,768.00,1,10,Nordic Marine Supply,no
+MS-1127,Mechanical seal,Cooling water pump,Desmi,534.00,4,14,Straits Engine Parts,no
+MS-1134,Pump impeller,Cooling water pump,Desmi,1120.00,13,7,Straits Engine Parts,no
+MS-1141,Compressor valve plate,Main air compressor,Sperre,845.00,17,10,Nordic Marine Supply,yes
+MS-1148,Compressor piston ring set,Main air compressor,Sperre,312.00,18,7,Nordic Marine Supply,no
+MS-1155,Safety valve 30 bar,Main air compressor,Sperre,498.00,17,14,Nordic Marine Supply,yes
+MS-1162,Circuit breaker 400A,Main switchboard,Terasaki,3380.00,3,5,Straits Engine Parts,yes
+MS-1169,Contactor 3-pole,Main switchboard,Schneider,265.00,18,14,Straits Engine Parts,no
+MS-1176,Insulation monitor relay,Main switchboard,Bender,1460.00,11,5,Straits Engine Parts,no
+MS-1183,Hydraulic motor seal kit,Mooring winch,MacGregor,690.00,17,7,Nordic Marine Supply,no
+MS-1190,Brake lining set,Mooring winch,MacGregor,1275.00,2,35,Nordic Marine Supply,no
+MS-1197,Hydraulic hose assembly,Deck crane,MacGregor,188.00,1,28,Nordic Marine Supply,no
+MS-1204,Slewing bearing seal,Deck crane,MacGregor,2140.00,6,28,Nordic Marine Supply,no
+MS-1211,Steering gear pump,Steering gear,Rolls-Royce,8950.00,21,21,Nordic Marine Supply,yes
+MS-1218,Steering gear relief valve,Steering gear,Rolls-Royce,1185.00,13,28,Nordic Marine Supply,yes
+MS-1225,Boiler burner nozzle,Auxiliary boiler,Aalborg,238.00,14,7,Straits Engine Parts,no
+MS-1232,Boiler water level gauge glass,Auxiliary boiler,Aalborg,76.50,14,14,Straits Engine Parts,yes
+MS-1239,Oily water separator filter,Oily water separator,RWO,412.00,9,7,Straits Engine Parts,yes
+MS-1246,UV lamp for ballast treatment,Ballast water treatment,Alfa Laval,1630.00,5,10,Nordic Marine Supply,yes

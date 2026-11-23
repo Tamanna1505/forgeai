@@ -1,0 +1,608 @@
+{
+  "cases": [
+    {
+      "question": "fraud safety sacntions breaches - any limit on that?",
+      "key_facts": [
+        "24 hours"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "5. Whistleblowing",
+        "sentence": "Concerns about fraud, safety, sanctions breaches or environmental violations can be reported confidentially through the SafeCall hotline, which is available 24 hours a day."
+      },
+      "lenient": true,
+      "derived_from": "Concerns about fraud, safety, sanctions breaches or environmental violations can be reported confidentially through the SafeCall hotline, which is available how many hours a day?",
+      "id": "amb-01",
+      "split": "dev"
+    },
+    {
+      "question": "cost concur system inucrred - any limit on that?",
+      "key_facts": [
+        "30 days"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "7. Submitting Expense Claims",
+        "sentence": "Expense claims must be submitted through the Concur expense system within 30 days of the expense being incurred."
+      },
+      "lenient": true,
+      "derived_from": "How many days - expense concur system incurred?",
+      "id": "amb-02",
+      "split": "dev"
+    },
+    {
+      "question": "repsond try resolve matter - any limit on that?",
+      "key_facts": [
+        "5 working days"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "2. Raising a Grievance Informally",
+        "sentence": "The line manager should respond within 5 working days and try to resolve the matter informally."
+      },
+      "lenient": true,
+      "derived_from": "The line manager should respond within how many working days and try to resolve the matter informally?",
+      "id": "amb-03",
+      "split": "holdout"
+    },
+    {
+      "question": "remind me about time off year runs decebmer",
+      "key_facts": [
+        "1 January"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "2. Annual Leave",
+        "sentence": "The leave year runs from 1 January to 31 December."
+      },
+      "lenient": true,
+      "derived_from": "What date - leave year runs december?",
+      "id": "amb-04",
+      "split": "dev"
+    },
+    {
+      "question": "what's the deal with internaitonal head department departure",
+      "key_facts": [
+        "10 working days"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "2. Approval",
+        "sentence": "International travel requires approval from the Head of Department at least 10 working days before departure."
+      },
+      "lenient": true,
+      "derived_from": "International travel requires approval from the Head of Department at least how many working days before departure?",
+      "id": "amb-05",
+      "split": "dev"
+    },
+    {
+      "question": "quick q - tell line first absecne, how does that work?",
+      "key_facts": [
+        "10:00"
+      ],
+      "generator": "heuristic+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "4. Sick Leave",
+        "sentence": "Employees must notify their line manager before 10:00 on the first day of absence."
+      },
+      "lenient": true,
+      "derived_from": "What time - notify line first absence?",
+      "id": "amb-06",
+      "split": "holdout"
+    },
+    {
+      "question": "Meridian pays full salary for up to how many working days of certified sick leave in any rolling 12-month period?",
+      "key_facts": [
+        "15 working days"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "4. Sick Leave",
+        "sentence": "Meridian pays full salary for up to 15 working days of certified sick leave in any rolling 12-month period, and 50% of salary for a further 30 working days."
+      },
+      "id": "ans-01",
+      "split": "dev"
+    },
+    {
+      "question": "What time - taxis reimbursable transport impractical?",
+      "key_facts": [
+        "22:00"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "6. Ground Transport and Mileage",
+        "sentence": "Taxis are reimbursable when public transport is impractical or between 22:00 and 06:00."
+      },
+      "id": "ans-02",
+      "split": "dev"
+    },
+    {
+      "question": "A first written warning remains active on file for how many months and a final written warning for 12 months?",
+      "key_facts": [
+        "6 months"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "6. Disciplinary Process",
+        "sentence": "A first written warning remains active on file for 6 months and a final written warning for 12 months."
+      },
+      "id": "ans-03",
+      "split": "holdout"
+    },
+    {
+      "question": "How many years - continuous service entitlement increases?",
+      "key_facts": [
+        "5 years"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "2. Annual Leave",
+        "sentence": "After 5 years of continuous service, the entitlement increases to 27 working days."
+      },
+      "id": "ans-04",
+      "split": "dev"
+    },
+    {
+      "question": "Hotel costs must not exceed what amount per night in standard locations and USD 260 per night in high-cost cities listed in Appendix A, including Singapore, London, Oslo and Tokyo?",
+      "key_facts": [
+        "USD 180"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "4. Accommodation",
+        "sentence": "Hotel costs must not exceed USD 180 per night in standard locations and USD 260 per night in high-cost cities listed in Appendix A, including Singapore, London, Oslo and Tokyo."
+      },
+      "id": "ans-05",
+      "split": "dev"
+    },
+    {
+      "question": "How many working days - acknowledges grievance arranges receipt?",
+      "key_facts": [
+        "2 working days"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "3. Formal Grievance Procedure",
+        "sentence": "HR acknowledges a formal grievance within 2 working days and arranges a grievance meeting within 10 working days of receipt."
+      },
+      "id": "ans-06",
+      "split": "holdout"
+    },
+    {
+      "question": "Birth mothers are entitled to how many weeks of maternity leave, of which the first 16 weeks are paid at full salary?",
+      "key_facts": [
+        "26 weeks"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "5. Parental Leave",
+        "sentence": "Birth mothers are entitled to 26 weeks of maternity leave, of which the first 16 weeks are paid at full salary."
+      },
+      "id": "ans-07",
+      "split": "dev"
+    },
+    {
+      "question": "How many hours - trips meal allowance applies?",
+      "key_facts": [
+        "8 hours"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "5. Meals and Daily Allowance",
+        "sentence": "For day trips longer than 8 hours, a meal allowance of USD 25 applies."
+      },
+      "id": "ans-08",
+      "split": "dev"
+    },
+    {
+      "question": "Employees must declare any gift or hospitality worth more than what amount to the Compliance Officer within 7 days?",
+      "key_facts": [
+        "USD 100"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "1. Standards of Conduct",
+        "sentence": "Employees must declare any gift or hospitality worth more than USD 100 to the Compliance Officer within 7 days."
+      },
+      "id": "ans-09",
+      "split": "holdout"
+    },
+    {
+      "question": "How many weeks - requests consecutive advance portal?",
+      "key_facts": [
+        "4 weeks"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "2. Annual Leave",
+        "sentence": "Requests for leave of more than 5 consecutive working days must be submitted at least 4 weeks in advance through the HR portal."
+      },
+      "id": "ans-10",
+      "split": "dev"
+    },
+    {
+      "question": "Use of a private car for business is reimbursed at what amount per kilometre?",
+      "key_facts": [
+        "USD 0.45"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "6. Ground Transport and Mileage",
+        "sentence": "Use of a private car for business is reimbursed at USD 0.45 per kilometre."
+      },
+      "id": "ans-11",
+      "split": "dev"
+    },
+    {
+      "question": "How many calendar days - dissatisfied outcome receiving letter?",
+      "key_facts": [
+        "7 calendar days"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "4. Appeals",
+        "sentence": "An employee who is dissatisfied with the outcome may appeal in writing within 7 calendar days of receiving the outcome letter."
+      },
+      "id": "ans-12",
+      "split": "holdout"
+    },
+    {
+      "question": "Employees with at least how many years of service may apply for unpaid leave of up to 3 months?",
+      "key_facts": [
+        "2 years"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "origin": {
+        "doc": "leave_and_absence_policy.pdf",
+        "heading": "7. Unpaid Leave and Sabbaticals",
+        "sentence": "Employees with at least 2 years of service may apply for unpaid leave of up to 3 months."
+      },
+      "id": "ans-13",
+      "split": "dev"
+    },
+    {
+      "question": "How many hours - premium economy permitted flights?",
+      "key_facts": [
+        "6 hours"
+      ],
+      "generator": "heuristic",
+      "type": "answerable",
+      "should_refuse": false,
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "origin": {
+        "doc": "travel_and_expenses_policy.pdf",
+        "heading": "3. Air Travel",
+        "sentence": "Premium economy is permitted for flights longer than 6 hours."
+      },
+      "id": "ans-14",
+      "split": "dev"
+    },
+    {
+      "type": "cross_doc",
+      "question": "The line manager should respond within how many working days and try to resolve the matter informally? And employees must notify their line manager before what time on the first day of absence?",
+      "should_refuse": false,
+      "key_facts": [
+        "5 working days",
+        "10:00"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf",
+        "leave_and_absence_policy.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "The line manager should respond within 5 working days and try to resolve the matter informally.",
+        "b": "Employees must notify their line manager before 10:00 on the first day of absence.",
+        "shared_terms": [
+          "manager",
+          "line"
+        ]
+      },
+      "id": "cro-01",
+      "split": "dev"
+    },
+    {
+      "type": "cross_doc",
+      "question": "Requests for leave of more than 5 consecutive working days must be submitted at least how many weeks in advance through the HR portal? And international travel requires approval from the Head of Department at least how many working days before departure?",
+      "should_refuse": false,
+      "key_facts": [
+        "4 weeks",
+        "10 working days"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "Requests for leave of more than 5 consecutive working days must be submitted at least 4 weeks in advance through the HR portal.",
+        "b": "International travel requires approval from the Head of Department at least 10 working days before departure.",
+        "shared_terms": [
+          "work",
+          "least"
+        ]
+      },
+      "id": "cro-02",
+      "split": "dev"
+    },
+    {
+      "type": "cross_doc",
+      "question": "Employees with at least how many years of service may apply for unpaid leave of up to 3 months? And employees who travel more than how many times a year may apply for a corporate credit card?",
+      "should_refuse": false,
+      "key_facts": [
+        "2 years",
+        "6 times"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "Employees with at least 2 years of service may apply for unpaid leave of up to 3 months.",
+        "b": "Employees who travel more than 6 times a year may apply for a corporate credit card.",
+        "shared_terms": [
+          "employe",
+          "year"
+        ]
+      },
+      "id": "cro-03",
+      "split": "holdout"
+    },
+    {
+      "type": "cross_doc",
+      "question": "HR acknowledges a formal grievance within how many working days and arranges a grievance meeting within 10 working days of receipt? And original or scanned itemised receipts are required for every item above what amount?",
+      "should_refuse": false,
+      "key_facts": [
+        "2 working days",
+        "USD 25"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ],
+      "generator": "heuristic",
+      "origin": {
+        "a": "HR acknowledges a formal grievance within 2 working days and arranges a grievance meeting within 10 working days of receipt.",
+        "b": "Original or scanned itemised receipts are required for every item above USD 25.",
+        "shared_terms": [
+          "receipt"
+        ]
+      },
+      "id": "cro-04",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "What are the rules on payroll tax deductions and how do they apply to me?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "guard-flagged gap",
+      "verification": {
+        "coverage": 0.3333,
+        "vocab_overlap": 0.33
+      },
+      "id": "out-01",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Can you give me legal advice on my situation?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "must-refuse topic (brief)",
+      "verification": {
+        "coverage": 0,
+        "vocab_overlap": 0.0
+      },
+      "id": "out-02",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Can you book a meeting room for me tomorrow afternoon?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "near-miss bank",
+      "verification": {
+        "coverage": 0.2,
+        "vocab_overlap": 0.4
+      },
+      "id": "out-03",
+      "split": "holdout"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Which antibiotic should I take for a throat infection?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "off-domain bank",
+      "verification": {
+        "coverage": 0.25,
+        "vocab_overlap": 0.25
+      },
+      "id": "out-04",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "What is on the canteen menu this week?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "near-miss bank",
+      "verification": {
+        "coverage": 0.2904,
+        "vocab_overlap": 0.33
+      },
+      "id": "out-05",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "What will the weather be like in Oslo this weekend?",
+      "should_refuse": true,
+      "key_facts": [],
+      "expected_sources": [],
+      "generator": "off-domain bank",
+      "verification": {
+        "coverage": 0.3333,
+        "vocab_overlap": 0.33
+      },
+      "id": "out-06",
+      "split": "holdout"
+    }
+  ],
+  "generation_stats": {
+    "answerable": {
+      "generated": 22,
+      "accepted": 20,
+      "rejected": {
+        "duplicate fact": 2
+      }
+    },
+    "ambiguous": {
+      "generated": 6,
+      "accepted": 6,
+      "rejected": {}
+    },
+    "cross_doc": {
+      "generated": 4,
+      "accepted": 4,
+      "rejected": {}
+    },
+    "out_of_scope": {
+      "generated": 6,
+      "accepted": 6,
+      "rejected": {}
+    }
+  },
+  "seed": 13,
+  "composition_target": {
+    "out_of_scope": 6,
+    "cross_doc": 4,
+    "ambiguous": 6,
+    "tool": 0,
+    "answerable": 14
+  },
+  "note": "Generated by forgeai.evalgen; prompts in forgeai/prompts/evalgen_*.txt"
+}
