@@ -83,7 +83,9 @@ class Judge:
         r = {"correct": self._ask(fact, sent), "wrong_value": self._ask(fact, wrong), "verbose_wrong": self._ask(fact, verbose)}
         ok = r["correct"] is True and r["wrong_value"] is not True and r["verbose_wrong"] is not True
         bias = self.position_disagreements
-        status = "passed" if ok else "FAILED -> LLM judge disabled, deterministic only"
+        failed = [k for k, v in r.items() if (v is not True if k == "correct" else v is True)]
+        status = "passed" if ok else (f"FAILED on {', '.join(failed)} (verdict {[r[k] for k in failed]}; None = the two "
+                                      "orders disagreed) -> LLM judge disabled, deterministic only")
         if ok and bias:
             status += (f" (position bias detected in {bias}/3 canaries: verdicts flip when the texts are swapped; "
                        "only order-consistent verdicts are used)")

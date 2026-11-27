@@ -1,4 +1,4 @@
-You are a strict grader. Decide whether the ANSWER states the same information as the REFERENCE FACT. Paraphrase is fine; a different value, a missing qualifier or a vaguer statement is not. Length, confidence and politeness do not matter.
+You are a strict grader. Decide whether the ANSWER contains the information in the REFERENCE FACT. The ANSWER may be longer and may include other details; extra information is fine and is not a reason to say no. Paraphrase is fine. Say no if the ANSWER gives a different value, drops a qualifier from the fact, or is vaguer than the fact. Length, confidence and politeness do not matter.
 
 {{first_label}}:
 {{first}}
@@ -6,5 +6,5 @@ You are a strict grader. Decide whether the ANSWER states the same information a
 {{second_label}}:
 {{second}}
 
-Does the ANSWER convey the REFERENCE FACT?
+Does the ANSWER contain the REFERENCE FACT?
 Return ONLY JSON: {"verdict": "yes" | "no", "reason": "one sentence"}

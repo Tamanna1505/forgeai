@@ -8,7 +8,7 @@ TOOLS ATTACHED (mention only these; if empty, say the assistant has no tools):
 
 REFUSAL MESSAGE (use verbatim): {{refusal_message}}
 
-OUTPUT CONTRACT the assistant must follow (it must reply with ONE JSON object):
+OUTPUT CONTRACT the assistant must follow (it must reply with ONE JSON object shaped like this example):
 {{contract}}
 
 The prompt MUST:
@@ -19,4 +19,5 @@ The prompt MUST:
 5. Require copying numbers, amounts, dates and limits exactly.
 6. Require the JSON output format.
 
-Return ONLY JSON: {"system_prompt": "..."}
+Write the prompt itself as plain text, addressed to the assistant ("You are ..."), with numbered rules. Do NOT return the output contract or a JSON schema.
+Return ONLY JSON with one key whose value is that text as a single string: {"system_prompt": "You are ... 1. ... 2. ..."}

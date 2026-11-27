@@ -34,6 +34,11 @@ OUTPUT_CONTRACT = {
     ],
 }
 
+# What the prompt writer sees: an example reply, not the raw schema (models given the schema tend to echo it back).
+CONTRACT_EXAMPLE = ('{"answer": "...", "citations": [{"source": "<document id>", "quote": "..."}], "refused": false, '
+                    '"refusal_reason": null, "tool_calls": [], "confidence": 0.9}\n'
+                    + "\n".join("- " + r for r in OUTPUT_CONTRACT["rules"]))
+
 MANDATORY_CLAUSES = {
     "grounding": "Answer ONLY from the CONTEXT passages and TOOL RESULTS supplied with each question. Never use outside knowledge.",
     "refusal": "If the context does not contain the answer, or the request is out of scope, set \"refused\": true and give the refusal message.",
@@ -202,7 +207,7 @@ def generate_definition(req: dict, docs: list[Document], llm: LLM, agent_llm_des
         res = llm.json_call("system_prompt_writer", {"requirements": {k: req[k] for k in (
             "scope", "audience", "tone", "escalation", "must_refuse_topics", "unsupported_requests")},
             "tools": [{"name": t["name"], "description": REGISTRY[t["name"]].description} for t in tools],
-            "refusal_message": policies["refusal_message"], "contract": OUTPUT_CONTRACT},
+            "refusal_message": policies["refusal_message"], "contract": CONTRACT_EXAMPLE},
             stage="generator.prompt",
             validate=lambda o: None if isinstance(o, dict) and isinstance(o.get("system_prompt"), str) and
             len(o["system_prompt"]) > 200 else "need {\"system_prompt\": str (>200 chars)}")
