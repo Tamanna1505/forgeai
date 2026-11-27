@@ -1,3 +1,14 @@
+---
+title: ForgeAI
+emoji: 🛠️
+colorFrom: indigo
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: Builds, tests and ships grounded agents from a brief
+---
+
 # ForgeAI — the machine that builds the chatbot
 
 ForgeAI takes a one-paragraph brief and a folder of documents. Running unattended, it produces a **working,
@@ -18,6 +29,12 @@ python -m forgeai build --brief "<paragraph>" --docs <folder> --out runs/review 
 python -m forgeai chat runs/review/agent.json [--backend ollama --model qwen2.5:7b-instruct] [--trace]
 python -m forgeai ask  runs/review/agent.json "How many days of annual leave do I get?"
 ```
+
+**Web UI** (factory + chat runner): `streamlit run app.py`. Pick a demo folder or upload your own documents,
+write the brief, answer the ≤5 interview questions, and watch the build log stream. You then get the scorecard,
+report, requirements, iteration table and eval cases, plus a zip of all artifacts, and can chat with the agent (or with
+the committed demo agents) with sources, tool calls and the retrieval trace for each answer. Free-tier hosting
+steps (Streamlit Community Cloud, Hugging Face Spaces, Render) are in [DEPLOY.md](DEPLOY.md).
 
 Requirements: Python ≥ 3.10, `numpy scikit-learn pypdf pdfplumber requests jsonschema` (`pip install -r requirements.txt`).
 Any OpenAI-compatible server (llama.cpp, vLLM, LM Studio) also works: `--backend openai --base-url http://host:8080/v1 --model <name>`.
@@ -56,9 +73,10 @@ flowchart LR
 **Stretch goals done:** prompt tournament (`tournament.json`, compared on dev only and excluding any candidate the
 budget cut short); token/time budget with graceful degradation to heuristics and `--min-gain` early stop; human
 checkpoint (`--approve`: approve or edit requirements before generation); regression mode (`forgeai regress`,
-which tells a source change apart from an agent regression).
-**Not done:** a Streamlit/Gradio UI and hosting (neither package was installable in the build environment), and a
-hand-written human-baseline agent.
+which tells a source change apart from an agent regression); a
+web UI (`app.py`, Streamlit) with deployment files for free hosting (`Dockerfile`, `.streamlit/config.toml`,
+[DEPLOY.md](DEPLOY.md)).
+**Not done:** a hand-written human-baseline agent.
 
 ## Things the factory checks because it doesn't trust itself
 
@@ -95,7 +113,8 @@ The demo documents are synthetic. `demos/SYNTHESIS_PROMPTS.md` holds the prompts
 
 ## Tests
 
-`python -m pytest -q tests` covers the units (JSON extraction, fact matcher, safe calculator, tool selection per
+`python -m pytest -q tests` covers the web UI (helper layer, plus a click-through of `app.py` from brief to chat
+using a Streamlit stand-in, `tests/streamlit_stub.py`), the units (JSON extraction, fact matcher, safe calculator, tool selection per
 brief, groundability), a full run on an **unseen corpus** (`tests/fixtures/it_helpdesk`, Markdown + text, never
 used during development of the heuristics), and a full run against the flaky mock LLM. That run asserts the evidence
 gate overrules the model's weather vote, the prompt repair strips unattached tools, invented topics are
@@ -108,7 +127,9 @@ forgeai/            intake · generator · evalgen · runtime · judge · optimi
 forgeai/prompts/    every LLM prompt the factory uses (committed, as required)
 demos/              briefs, synthetic source text, synthesize.py, SYNTHESIS_PROMPTS.md
 runs/               complete artifacts of the demo runs
-tests/              pytest suite, unseen fixture corpus, flaky mock LLM server
+tests/              pytest suite, unseen fixture corpus, flaky mock LLM server, Streamlit stub
+app.py              Streamlit web UI (factory + chat runner); forgeai/ui_helpers.py holds its testable logic
+Dockerfile          container for Hugging Face Spaces / Render; see DEPLOY.md
 ```
 
 ## Known limitations

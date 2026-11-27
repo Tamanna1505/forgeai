@@ -4,5 +4,6 @@ pypdf
 pdfplumber
 requests
 jsonschema
-reportlab   # only for demos/synthesize.py
-pytest      # tests
+streamlit>=1.40   # web UI (app.py)
+reportlab         # only for demos/synthesize.py
+pytest            # tests

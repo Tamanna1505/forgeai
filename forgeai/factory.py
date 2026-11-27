@@ -36,7 +36,7 @@ class Logger:
 def build(brief: str, docs_dir: str, out_dir: str, backend="offline", model=None, base_url=None,
           agent_model=None, judge_model=None, interview="unattended", answers=None, n_evals=30, max_iter=3,
           max_tokens=None, max_seconds=None, min_gain=0.0, approve=False, tournament=True, seed=13,
-          quiet=False, requirements_override: dict | None = None) -> dict:
+          quiet=False, requirements_override: dict | None = None, api_key: str | None = None) -> dict:
     out = Path(out_dir)
     if out.exists():
         shutil.rmtree(out)
@@ -44,11 +44,11 @@ def build(brief: str, docs_dir: str, out_dir: str, backend="offline", model=None
     shutil.copytree(docs_dir, out / "knowledge", ignore=shutil.ignore_patterns(".*"))
     log = Logger(out / "factory_log.jsonl", quiet)
     budget = Budget(max_tokens=max_tokens, max_seconds=max_seconds)
-    worker = LLM(backend, model, base_url, budget=budget, log_path=out / "llm_calls.jsonl", role="worker")
+    worker = LLM(backend, model, base_url, budget=budget, log_path=out / "llm_calls.jsonl", role="worker", api_key=api_key)
     agent_llm = LLM(backend, agent_model or model, base_url, budget=budget, log_path=out / "llm_calls.jsonl",
-                    role="agent", temperature=0.0)
+                    role="agent", temperature=0.0, api_key=api_key)
     judge_llm = LLM(backend, judge_model or model, base_url, budget=budget, log_path=out / "llm_calls.jsonl",
-                    role="judge", temperature=0.0)
+                    role="judge", temperature=0.0, api_key=api_key)
     backends = {"worker": worker.describe(), "agent": agent_llm.describe(), "judge": judge_llm.describe()}
     log("factory", f"backend={backend} model={model} available={backends['worker']['available']}")
     if backend != "offline" and not backends["worker"]["available"]:

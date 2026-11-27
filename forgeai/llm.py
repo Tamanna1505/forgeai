@@ -135,7 +135,7 @@ def extract_json(text: str) -> Any:
 class LLM:
     def __init__(self, backend: str = "offline", model: str | None = None, base_url: str | None = None,
                  temperature: float = 0.2, budget: Budget | None = None, log_path: str | Path | None = None,
-                 timeout: float = 180.0, role: str = "worker"):
+                 timeout: float = 180.0, role: str = "worker", api_key: str | None = None):
         self.backend = backend
         self.model = model
         self.temperature = temperature
@@ -143,6 +143,7 @@ class LLM:
         self.log_path = Path(log_path) if log_path else None
         self.timeout = timeout
         self.role = role
+        self.api_key = api_key
         if base_url:
             self.base_url = base_url.rstrip("/")
         elif backend == "ollama":
@@ -178,7 +179,7 @@ class LLM:
             return False
 
     def _oa_headers(self):
-        key = os.environ.get("OPENAI_API_KEY", "sk-local")
+        key = self.api_key or os.environ.get("OPENAI_API_KEY", "sk-local")
         return {"Authorization": f"Bearer {key}"}
 
     # ------------------------------------------------------------- raw calls
