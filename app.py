@@ -30,6 +30,12 @@ ss.setdefault("built_dirs", [])
 ss.setdefault("histories", {})
 
 
+@st.cache_data(ttl=30, show_spinner=False)
+def server_reachable(backend, model, base_url, api_key):
+    # cached: the build view reruns every 1.5 s, and an unreachable server costs a 5 s ping each time
+    return LLM(backend, model, base_url, api_key=api_key).available()
+
+
 def pct(x):
     return "n/a" if x is None else f"{x * 100:.0f}%"
 
@@ -53,7 +59,7 @@ with st.sidebar:
                                     help="Used only for this browser session; leave blank to use the server's key.") or None
     cfg = {"backend": backend, "model": model or None, "base_url": base_url or None, "api_key": api_key}
     if backend != "offline":
-        ok = LLM(backend, cfg["model"], cfg["base_url"], api_key=api_key).available()
+        ok = server_reachable(backend, cfg["model"], cfg["base_url"], api_key)
         (st.success if ok else st.error)("Model server reachable" if ok else
                                          "Model server not reachable: every stage will fall back to heuristics")
     else:
@@ -165,9 +171,9 @@ with tab_build:
             with r2:
                 st.markdown(S["requirements_md"])
             with r3:
-                st.dataframe(S["iterations"], use_container_width=True)
+                st.dataframe(S["iterations"], width="stretch")
             with r4:
-                st.dataframe(S["cases"], use_container_width=True)
+                st.dataframe(S["cases"], width="stretch")
             with r5:
                 st.json(S["agent"], expanded=False)
             st.info("Open the **Chat with an agent** tab to talk to it.")

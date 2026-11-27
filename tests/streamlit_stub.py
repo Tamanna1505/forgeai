@@ -61,6 +61,10 @@ for _n in ["set_page_config", "title", "caption", "header", "subheader", "write"
     globals()[_n] = _rec(_n)
 
 
+def cache_data(*a, **k):
+    return lambda f: f
+
+
 def selectbox(label, options, index=0, **k):
     CALLS.append(("selectbox", (label,)))
     v = _pressed(label)
