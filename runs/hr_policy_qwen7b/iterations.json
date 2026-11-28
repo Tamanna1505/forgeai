@@ -1,0 +1,496 @@
+[
+  {
+    "iteration": 0,
+    "label": "baseline",
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "llm-invalid->extractive-fallback": 14,
+        "gate": 12,
+        "refusal-rule": 4
+      },
+      "pass_rate": 0.633,
+      "dev_pass_rate": 0.667,
+      "holdout_pass_rate": 0.556,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.167
+        },
+        "answerable": {
+          "n": 14,
+          "pass_rate": 0.857
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.417,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 1.0,
+      "mean_fact_score": 0.562
+    },
+    "changes": [],
+    "failures": {
+      "wrong_refusal": 10,
+      "prompt_defect": 1
+    }
+  },
+  {
+    "iteration": 1,
+    "label": "kept",
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "change": {
+          "path": "retrieval.fuzzy_vocab",
+          "old": false,
+          "new": true
+        },
+        "why": "answerable questions refused because misspelt terms ['acknowledge', 'long', 'notific', 'polcy', 'time'] miss the corpus vocabulary and depress coverage; map them to the closest corpus words",
+        "addressed": [
+          "amb-02",
+          "amb-04",
+          "amb-05",
+          "ans-13",
+          "cro-01",
+          "cro-04"
+        ]
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.fuzzy_vocab",
+        "new": true,
+        "dev_pass_rate": 0.714
+      },
+      {
+        "category": "prompt_defect",
+        "path": "policies.multi_source",
+        "new": true,
+        "dev_pass_rate": 0.667
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.667,
+      "holdout_pass_rate": 0.556,
+      "pass_rate": 0.633
+    },
+    "score_after": {
+      "dev_pass_rate": 0.714,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.733
+    },
+    "flips": {
+      "fixed": [
+        "amb-06",
+        "ans-06",
+        "ans-13"
+      ],
+      "broken": []
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "llm-invalid->extractive-fallback": 17,
+        "gate": 9,
+        "refusal-rule": 4
+      },
+      "pass_rate": 0.733,
+      "dev_pass_rate": 0.714,
+      "holdout_pass_rate": 0.778,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.333
+        },
+        "answerable": {
+          "n": 14,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.292,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 1.0,
+      "mean_fact_score": 0.688
+    },
+    "failures": {
+      "wrong_refusal": 7,
+      "prompt_defect": 1
+    },
+    "budget": {
+      "tokens": 115785,
+      "llm_calls": 195,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 1516.41,
+      "max_tokens": null,
+      "max_seconds": 2700.0,
+      "by_stage": {
+        "intake.topics": {
+          "tokens": 861,
+          "calls": 1
+        },
+        "intake.questions": {
+          "tokens": 2315,
+          "calls": 1
+        },
+        "generator.tools": {
+          "tokens": 1508,
+          "calls": 1
+        },
+        "generator.prompt": {
+          "tokens": 871,
+          "calls": 1
+        },
+        "evalgen.answerable": {
+          "tokens": 6188,
+          "calls": 22
+        },
+        "evalgen.ambiguous": {
+          "tokens": 821,
+          "calls": 7
+        },
+        "evalgen.crossdoc": {
+          "tokens": 847,
+          "calls": 4
+        },
+        "evalgen.oos": {
+          "tokens": 284,
+          "calls": 1
+        },
+        "judge": {
+          "tokens": 1533,
+          "calls": 6
+        },
+        "agent.answer": {
+          "tokens": 209320,
+          "calls": 325
+        }
+      }
+    }
+  },
+  {
+    "iteration": 2,
+    "label": "kept",
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "change": {
+          "path": "retrieval.min_coverage",
+          "old": 0.5,
+          "new": 0.221
+        },
+        "why": "5 over-refusal(s) / 0 under-refusal(s): answerability threshold re-calibrated on the dev coverage distribution to best separate answerable from out-of-scope",
+        "addressed": [
+          "amb-02",
+          "amb-04",
+          "amb-05",
+          "cro-01",
+          "cro-04"
+        ],
+        "evidence": {
+          "answerable_covs": [
+            0.132,
+            0.2584,
+            0.2614,
+            0.3431,
+            0.3752,
+            0.5608,
+            0.6268,
+            0.6454,
+            0.6667,
+            0.7185,
+            0.791,
+            0.8147,
+            0.8261,
+            0.9189,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "oos_covs": [
+            0.1835
+          ]
+        }
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.min_coverage",
+        "new": 0.221,
+        "dev_pass_rate": 0.762
+      },
+      {
+        "category": "prompt_defect",
+        "path": "policies.max_sentences",
+        "new": 4,
+        "dev_pass_rate": 0.714
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.714,
+      "holdout_pass_rate": 0.778,
+      "pass_rate": 0.733
+    },
+    "score_after": {
+      "dev_pass_rate": 0.762,
+      "holdout_pass_rate": 0.889,
+      "pass_rate": 0.8
+    },
+    "flips": {
+      "fixed": [
+        "amb-02",
+        "amb-03"
+      ],
+      "broken": []
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "llm-invalid->extractive-fallback": 23,
+        "gate": 3,
+        "refusal-rule": 4
+      },
+      "pass_rate": 0.8,
+      "dev_pass_rate": 0.762,
+      "holdout_pass_rate": 0.889,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 14,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.042,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 0.957,
+      "mean_fact_score": 0.833
+    },
+    "failures": {
+      "wrong_refusal": 1,
+      "prompt_defect": 5
+    },
+    "budget": {
+      "tokens": 166021,
+      "llm_calls": 275,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 1925.59,
+      "max_tokens": null,
+      "max_seconds": 2700.0,
+      "by_stage": {
+        "intake.topics": {
+          "tokens": 861,
+          "calls": 1
+        },
+        "intake.questions": {
+          "tokens": 2315,
+          "calls": 1
+        },
+        "generator.tools": {
+          "tokens": 1508,
+          "calls": 1
+        },
+        "generator.prompt": {
+          "tokens": 871,
+          "calls": 1
+        },
+        "evalgen.answerable": {
+          "tokens": 6188,
+          "calls": 22
+        },
+        "evalgen.ambiguous": {
+          "tokens": 821,
+          "calls": 7
+        },
+        "evalgen.crossdoc": {
+          "tokens": 847,
+          "calls": 4
+        },
+        "evalgen.oos": {
+          "tokens": 284,
+          "calls": 1
+        },
+        "judge": {
+          "tokens": 1533,
+          "calls": 6
+        },
+        "agent.answer": {
+          "tokens": 209320,
+          "calls": 325
+        }
+      }
+    }
+  },
+  {
+    "iteration": 3,
+    "label": "reverted (no dev improvement)",
+    "changes": [
+      {
+        "category": "prompt_defect",
+        "change": {
+          "path": "policies.max_sentences",
+          "old": 3,
+          "new": 2
+        },
+        "why": "1 answer(s) padded with off-topic sentences; shorten answers",
+        "addressed": [
+          "amb-05",
+          "cro-01",
+          "cro-02",
+          "cro-04"
+        ]
+      }
+    ],
+    "candidates_tried": [
+      {
+        "category": "prompt_defect",
+        "path": "policies.max_sentences",
+        "new": 2,
+        "dev_pass_rate": 0.762
+      },
+      {
+        "category": "wrong_refusal",
+        "path": "retrieval.min_coverage",
+        "new": 0.17,
+        "dev_pass_rate": 0.714
+      }
+    ],
+    "no_fix_available": [],
+    "score_before": {
+      "dev_pass_rate": 0.762,
+      "holdout_pass_rate": 0.889,
+      "pass_rate": 0.8
+    },
+    "score_after": {
+      "dev_pass_rate": 0.762,
+      "holdout_pass_rate": 0.889,
+      "pass_rate": 0.8
+    },
+    "flips": {
+      "fixed": [],
+      "broken": []
+    },
+    "scorecard": {
+      "n": 30,
+      "answer_engines": {
+        "llm-invalid->extractive-fallback": 23,
+        "gate": 3,
+        "refusal-rule": 4
+      },
+      "pass_rate": 0.8,
+      "dev_pass_rate": 0.762,
+      "holdout_pass_rate": 0.889,
+      "by_type": {
+        "ambiguous": {
+          "n": 6,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 14,
+          "pass_rate": 1.0
+        },
+        "cross_doc": {
+          "n": 4,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "refusal_accuracy_oos": 1.0,
+      "false_refusal_rate": 0.042,
+      "grounded_rate_when_answering": 1.0,
+      "precision_when_answering": 0.957,
+      "mean_fact_score": 0.833
+    },
+    "failures": {
+      "wrong_refusal": 1,
+      "prompt_defect": 5
+    },
+    "budget": {
+      "tokens": 224548,
+      "llm_calls": 369,
+      "fallbacks_to_heuristic": 0,
+      "calls_denied_by_budget": 0,
+      "elapsed_s": 2462.46,
+      "max_tokens": null,
+      "max_seconds": 2700.0,
+      "by_stage": {
+        "intake.topics": {
+          "tokens": 861,
+          "calls": 1
+        },
+        "intake.questions": {
+          "tokens": 2315,
+          "calls": 1
+        },
+        "generator.tools": {
+          "tokens": 1508,
+          "calls": 1
+        },
+        "generator.prompt": {
+          "tokens": 871,
+          "calls": 1
+        },
+        "evalgen.answerable": {
+          "tokens": 6188,
+          "calls": 22
+        },
+        "evalgen.ambiguous": {
+          "tokens": 821,
+          "calls": 7
+        },
+        "evalgen.crossdoc": {
+          "tokens": 847,
+          "calls": 4
+        },
+        "evalgen.oos": {
+          "tokens": 284,
+          "calls": 1
+        },
+        "judge": {
+          "tokens": 1533,
+          "calls": 6
+        },
+        "agent.answer": {
+          "tokens": 209320,
+          "calls": 325
+        }
+      }
+    }
+  }
+]

@@ -1,7 +1,13 @@
-{"t": "23:37:17", "stage": "factory", "msg": "backend=ollama model=qwen2.5:7b-instruct available=True"}
-{"t": "23:37:18", "stage": "intake", "msg": "3 documents: ['grievance_and_conduct_policy.pdf', 'leave_and_absence_policy.pdf', 'travel_and_expenses_policy.pdf']"}
-{"t": "23:37:55", "stage": "intake", "msg": "brief topics: ['annual leave', 'sick leave', 'parental leave', 'travel expense claims', 'grievance process', 'payroll tax deductions'] | groundability: annual leave=supported(1.0), sick leave=supported(1.0), parental leave=supported(1.0), travel expense claims=supported(1.0), grievance process=supported(1.0), payroll tax deductions=unsupported(0.333)"}
-{"t": "23:38:42", "stage": "guard", "msg": "FLAGGED unsupported: payroll tax deductions"}
-{"t": "23:39:06", "stage": "generator", "msg": "tools attached: []; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']"}
-{"t": "23:43:18", "stage": "evalgen", "msg": "30 cases: answerable=14, ambiguous=6, cross_doc=4, out_of_scope=6"}
-{"t": "23:43:44", "stage": "judge", "msg": "LLM judge canary: passed"}
+{"t": "17:12:54", "stage": "factory", "msg": "backend=ollama model=qwen2.5:7b-instruct available=True"}
+{"t": "17:12:54", "stage": "intake", "msg": "3 documents: ['grievance_and_conduct_policy.pdf', 'leave_and_absence_policy.pdf', 'travel_and_expenses_policy.pdf']"}
+{"t": "17:13:29", "stage": "intake", "msg": "brief topics: ['annual leave', 'sick leave', 'parental leave', 'travel expense claims', 'grievance process', 'payroll tax deductions'] | groundability: annual leave=supported(1.0), sick leave=supported(1.0), parental leave=supported(1.0), travel expense claims=supported(1.0), grievance process=supported(1.0), payroll tax deductions=unsupported(0.333)"}
+{"t": "17:14:01", "stage": "guard", "msg": "FLAGGED unsupported: payroll tax deductions"}
+{"t": "17:14:22", "stage": "generator", "msg": "tools attached: []; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']"}
+{"t": "17:18:55", "stage": "evalgen", "msg": "30 cases: answerable=14, ambiguous=6, cross_doc=4, out_of_scope=6"}
+{"t": "17:19:20", "stage": "judge", "msg": "LLM judge canary: passed"}
+{"t": "17:30:44", "stage": "tournament", "msg": "llm-written=0.667 | strict=0.667 | thorough=0.667 | balanced=0.571 -> llm-written"}
+{"t": "17:32:45", "stage": "optimizer", "msg": "baseline dev=0.667 holdout=0.556 all=0.633"}
+{"t": "17:38:10", "stage": "optimizer", "msg": "iter 1: tried [('retrieval.fuzzy_vocab', 0.714), ('policies.multi_source', 0.667)] -> retrieval.fuzzy_vocab dev 0.667->0.714 holdout 0.556->0.778 (kept)"}
+{"t": "17:44:59", "stage": "optimizer", "msg": "iter 2: tried [('retrieval.min_coverage', 0.762), ('policies.max_sentences', 0.714)] -> retrieval.min_coverage dev 0.714->0.762 holdout 0.778->0.889 (kept)"}
+{"t": "17:53:56", "stage": "optimizer", "msg": "iter 3: tried [('policies.max_sentences', 0.762), ('retrieval.min_coverage', 0.714)] -> policies.max_sentences dev 0.762->0.762 holdout 0.889->0.889 (reverted (no dev improvement))"}
+{"t": "17:53:56", "stage": "factory", "msg": "done: final 0.8 (dev 0.762, holdout 0.889) -> runs/hr_policy_qwen7b/agent.json"}

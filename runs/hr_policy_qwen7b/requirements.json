@@ -3,8 +3,8 @@
   "brief": "I need an assistant that answers HR policy questions for shore staff at Meridian Shipping - things like annual leave, sick leave, parental leave, travel expense claims and the grievance process, and also payroll tax deductions. It should be friendly but concise and must not give legal advice.",
   "scope": "Answer questions about HR policy using only the supplied documents: Grievance and Conduct Policy, Leave and Absence Policy, Travel and Expenses Policy.",
   "audience": "shore staff",
-  "tone": "Friendly but concise. Avoid jargon and keep explanations clear and straightforward.",
-  "escalation": "The HR department or payroll team that owns these documents (e.g. the relevant department).",
+  "tone": "friendly, concise",
+  "escalation": "The HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
   "must_answer_topics": [
     {
       "topic": "annual leave",
@@ -206,25 +206,13 @@
     {
       "id": "escalation",
       "q": "When the agent cannot answer, who should it refer people to?",
-      "a": "The HR department or payroll team that owns these documents (e.g. the relevant department).",
+      "a": "The HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
       "source": "default assumption (unattended)"
     },
     {
       "id": "refuse",
       "q": "Besides off-topic requests, is there anything the agent must always refuse?",
       "a": "Personal advice on individual cases, legal or medical advice, and anything about named individuals.",
-      "source": "default assumption (unattended)"
-    },
-    {
-      "id": "tone",
-      "q": "How should the assistant's tone be for this audience (HR staff at Meridian Shipping)?",
-      "a": "Friendly but concise. Avoid jargon and keep explanations clear and straightforward.",
-      "source": "default assumption (unattended)"
-    },
-    {
-      "id": "table_use",
-      "q": "For tabular data, should the assistant provide exact lookups or perform arithmetic operations based on the data?",
-      "a": "Provide exact lookups for specific information in tables. Do not perform arithmetic operations unless explicitly requested to do so.",
       "source": "default assumption (unattended)"
     }
   ],
@@ -341,10 +329,8 @@
   ],
   "assumptions": [
     "unsupported: Refuse politely, say the documents do not cover it, and refer the user to the responsible team.",
-    "escalation: The HR department or payroll team that owns these documents (e.g. the relevant department).",
-    "refuse: Personal advice on individual cases, legal or medical advice, and anything about named individuals.",
-    "tone: Friendly but concise. Avoid jargon and keep explanations clear and straightforward.",
-    "table_use: Provide exact lookups for specific information in tables. Do not perform arithmetic operations unless explicitly requested to do so."
+    "escalation: The HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "refuse: Personal advice on individual cases, legal or medical advice, and anything about named individuals."
   ],
   "document_profile": {
     "n_documents": 3,

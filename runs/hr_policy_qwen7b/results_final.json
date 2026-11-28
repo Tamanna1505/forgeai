@@ -1,0 +1,1708 @@
+[
+  {
+    "id": "amb-01",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "The second parent is entitled to 4 weeks of paid paternity or partner leave, to be taken within 12 weeks of the birth or adoption. Employees may take up to 5 working days of paid compassionate leave on the death of an immediate family member, and up to 2 working days for other relatives. Up to 2 days of paid volunteering leave are available each leave year for approved community projects.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "4 weeks of paid paternity or partner leave",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c7",
+          "score": 0.7082,
+          "coverage": 0.6454
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c9",
+          "score": 0.4188,
+          "coverage": 0.3372
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c10",
+          "score": 0.3685,
+          "coverage": 0.3582
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c4",
+          "score": 0.3123,
+          "coverage": 0.2271
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "amb-02",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Expense claims must be submitted through the Concur expense system within 30 days of the expense being incurred. Original or scanned itemised receipts are required for every item above USD 25. Claims submitted more than 90 days after the expense will not be reimbursed.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "the Concur expense system",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "score": 0.6842,
+          "coverage": 0.2614
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c6",
+          "score": 0.3325,
+          "coverage": 0.2158
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c4",
+          "score": 0.3186,
+          "coverage": 0.2158
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "amb-03",
+    "type": "ambiguous",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "The line manager should respond within 5 working days and try to resolve the matter informally. Employees are encouraged to raise concerns informally with their line manager first.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "within 5 working days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c2",
+          "score": 0.7729,
+          "coverage": 0.4618
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c6",
+          "score": 0.3085,
+          "coverage": 0.3133
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.2367,
+          "coverage": 0.1723
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c5",
+          "score": 0.2017,
+          "coverage": 0.2337
+        }
+      ],
+      "query_corrections": {
+        "long": "longer",
+        "mangers": "manager",
+        "respnd": "respond",
+        "grivance": "grievance",
+        "inormally": "informal"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "amb-04",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "1 January to 31 December",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.0,
+      "correct": false,
+      "grounded": false,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [
+        "I can't find that in the documents I have.",
+        "Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about."
+      ],
+      "cited": [],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": false,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c4",
+          "score": 0.6651,
+          "coverage": 0.132
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c2",
+          "score": 0.6621,
+          "coverage": 0.132
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c10",
+          "score": 0.6385,
+          "coverage": 0.132
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c9",
+          "score": 0.6369,
+          "coverage": 0.132
+        }
+      ],
+      "query_corrections": {
+        "polcy": "policy"
+      }
+    },
+    "tool_calls": [],
+    "category": "wrong_refusal",
+    "diagnosis": "refused an answerable question although the source was retrieved (over-refusal)"
+  },
+  {
+    "id": "amb-05",
+    "type": "ambiguous",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Employees must give notice of parental leave at least 8 weeks before the expected start date.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "10 working days",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.0,
+      "correct": false,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": false,
+      "precise": false,
+      "off_source_citations": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_docs_retrieved": [
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c8",
+          "score": 0.6482,
+          "coverage": 0.2584
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c1",
+          "score": 0.5381,
+          "coverage": 0.1156
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c2",
+          "score": 0.4912,
+          "coverage": 0.1156
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c7",
+          "score": 0.4634,
+          "coverage": 0.2584
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": "prompt_defect",
+    "diagnosis": "fact(s) ['10 working days'] were in the retrieved context but left out of the answer"
+  },
+  {
+    "id": "amb-06",
+    "type": "ambiguous",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "A written outcome is issued within 5 working days of the meeting. HR acknowledges a formal grievance within 2 working days and arranges a grievance meeting within 10 working days of receipt. A first written warning remains active on file for 6 months and a final written warning for 12 months.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "within 5 working days of the meeting",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.6922,
+          "coverage": 0.5937
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c6",
+          "score": 0.3014,
+          "coverage": 0.2685
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c3",
+          "score": 0.2507,
+          "coverage": 0.2031
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c0",
+          "score": 0.2185,
+          "coverage": 0.2031
+        }
+      ],
+      "query_corrections": {
+        "long": "longer",
+        "stuff": "staff",
+        "meetin": "meet"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-01",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Meridian pays full salary for up to 15 working days of certified sick leave in any rolling 12-month period, and 50% of salary for a further 30 working days. Birth mothers are entitled to 26 weeks of maternity leave, of which the first 16 weeks are paid at full salary. Up to 2 days of paid volunteering leave are available each leave year for approved community projects.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "up to 15 working days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c5",
+          "score": 0.7017,
+          "coverage": 0.7185
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c9",
+          "score": 0.555,
+          "coverage": 0.5864
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c7",
+          "score": 0.5321,
+          "coverage": 0.6175
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c4",
+          "score": 0.4826,
+          "coverage": 0.4083
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-02",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Taxis are reimbursable when public transport is impractical or between 22:00 and 06:00.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "when public transport is impractical or between 22:00 and 06:00",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c6",
+          "score": 0.6947,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c5",
+          "score": 0.2853,
+          "coverage": 0.4522
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-03",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "A first written warning remains active on file for 6 months and a final written warning for 12 months.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "6 months",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "12 months",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c6",
+          "score": 0.776,
+          "coverage": 0.8854
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.1332,
+          "coverage": 0.1515
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c3",
+          "score": 0.1186,
+          "coverage": 0.1146
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c10",
+          "score": 0.0794,
+          "coverage": 0.1146
+        }
+      ],
+      "query_corrections": {
+        "long": "longer"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-04",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "After 5 years of continuous service, the entitlement increases to 27 working days. Full-time shore staff are entitled to 25 working days of paid annual leave per leave year, in addition to public holidays. Annual leave accrues at 2.08 days per completed month of service.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "27 working days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c2",
+          "score": 0.7702,
+          "coverage": 0.791
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "score": 0.6626,
+          "coverage": 0.7389
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c9",
+          "score": 0.4569,
+          "coverage": 0.4699
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c4",
+          "score": 0.3495,
+          "coverage": 0.4107
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-05",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Hotel costs must not exceed USD 180 per night in standard locations and USD 260 per night in high-cost cities listed in Appendix A, including Singapore, London, Oslo and Tokyo.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 260 per night in high-cost cities listed in Appendix A, including Singapore, London, Oslo and Tokyo",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c4",
+          "score": 0.7696,
+          "coverage": 0.6667
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-06",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "HR acknowledges a formal grievance within 2 working days and arranges a grievance meeting within 10 working days of receipt. If the matter is not resolved informally, the employee may submit a formal written grievance to their HR Business Partner. A written outcome is issued within 5 working days of the meeting.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "2 working days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.7475,
+          "coverage": 0.641
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c4",
+          "score": 0.2751,
+          "coverage": 0.3205
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c10",
+          "score": 0.23,
+          "coverage": 0.2761
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c6",
+          "score": 0.2091,
+          "coverage": 0.2819
+        }
+      ],
+      "query_corrections": {
+        "long": "longer",
+        "acknowledge": "acknowledg"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-07",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Birth mothers are entitled to 26 weeks of maternity leave, of which the first 16 weeks are paid at full salary. The second parent is entitled to 4 weeks of paid paternity or partner leave, to be taken within 12 weeks of the birth or adoption.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "16 weeks are paid at full salary",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c7",
+          "score": 0.7243,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c4",
+          "score": 0.267,
+          "coverage": 0.2364
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c9",
+          "score": 0.2182,
+          "coverage": 0.2364
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c2",
+          "score": 0.1687,
+          "coverage": 0.2364
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-08",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "For day trips longer than 8 hours, a meal allowance of USD 25 applies.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 25",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c5",
+          "score": 0.7954,
+          "coverage": 1.0
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c3",
+          "score": 0.2011,
+          "coverage": 0.2358
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c8",
+          "score": 0.148,
+          "coverage": 0.2358
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c8",
+          "score": 0.104,
+          "coverage": 0.1651
+        }
+      ],
+      "query_corrections": {
+        "given": "give"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-09",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Employees must declare any gift or hospitality worth more than USD 100 to the Compliance Officer within 7 days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "within 7 days",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c1",
+          "score": 0.7626,
+          "coverage": 0.7473
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c5",
+          "score": 0.2187,
+          "coverage": 0.2224
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c5",
+          "score": 0.1962,
+          "coverage": 0.1555
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c4",
+          "score": 0.1374,
+          "coverage": 0.1252
+        }
+      ],
+      "query_corrections": {
+        "long": "longer"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-10",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Requests for leave of more than 5 consecutive working days must be submitted at least 4 weeks in advance through the HR portal. Your line manager approves or declines leave requests within 5 working days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "at least 4 weeks in advance",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "score": 0.7997,
+          "coverage": 0.8147
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c6",
+          "score": 0.3416,
+          "coverage": 0.3151
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c8",
+          "score": 0.2944,
+          "coverage": 0.3398
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.2422,
+          "coverage": 0.2996
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-11",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Use of a private car for business is reimbursed at USD 0.45 per kilometre.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "USD 0.45 per kilometre",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c6",
+          "score": 0.7264,
+          "coverage": 0.8261
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c1",
+          "score": 0.1822,
+          "coverage": 0.1609
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "score": 0.1619,
+          "coverage": 0.2078
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c3",
+          "score": 0.1396,
+          "coverage": 0.1609
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-12",
+    "type": "answerable",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "An employee who is dissatisfied with the outcome may appeal in writing within 7 calendar days of receiving the outcome letter.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "7 calendar days of receiving the outcome letter",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c4",
+          "score": 0.7593,
+          "coverage": 0.6974
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.1854,
+          "coverage": 0.2934
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "score": 0.1617,
+          "coverage": 0.1357
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c3",
+          "score": 0.1341,
+          "coverage": 0.1193
+        }
+      ],
+      "query_corrections": {
+        "long": "longer"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-13",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Employees with at least 2 years of service may apply for unpaid leave of up to 3 months. Pension contributions are suspended during unpaid leave longer than 1 month. After 5 years of continuous service, the entitlement increases to 27 working days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "up to 3 months",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c10",
+          "score": 0.7666,
+          "coverage": 0.5608
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c9",
+          "score": 0.4094,
+          "coverage": 0.3773
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "score": 0.3248,
+          "coverage": 0.3083
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c2",
+          "score": 0.3096,
+          "coverage": 0.2219
+        }
+      ],
+      "query_corrections": {
+        "long": "longer"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "ans-14",
+    "type": "answerable",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Concerns about fraud, safety, sanctions breaches or environmental violations can be reported confidentially through the SafeCall hotline, which is available 24 hours a day.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "through the SafeCall hotline, which is available 24 hours a day",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 1.0,
+      "correct": true,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf"
+      ]
+    },
+    "pass": true,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c5",
+          "score": 0.7278,
+          "coverage": 0.9189
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c2",
+          "score": 0.2369,
+          "coverage": 0.3495
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c8",
+          "score": 0.0762,
+          "coverage": 0.0811
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c1",
+          "score": 0.0725,
+          "coverage": 0.0811
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "cro-01",
+    "type": "cross_doc",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "The line manager should respond within 5 working days and try to resolve the matter informally. An employee who is dissatisfied with the outcome may appeal in writing within 7 calendar days of receiving the outcome letter.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "5 working days",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "10:00",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.5,
+      "correct": false,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf",
+        "leave_and_absence_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf",
+        "leave_and_absence_policy.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c2",
+          "score": 0.6904,
+          "coverage": 0.3431
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c2",
+          "score": 0.5916,
+          "coverage": 0.3431
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c4",
+          "score": 0.5419,
+          "coverage": 0.3373
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c5",
+          "score": 0.4991,
+          "coverage": 0.3431
+        }
+      ],
+      "query_corrections": {
+        "time": "tim",
+        "notification": "notifi"
+      }
+    },
+    "tool_calls": [],
+    "category": "prompt_defect",
+    "diagnosis": "fact(s) ['10:00'] were in the retrieved context but left out of the answer"
+  },
+  {
+    "id": "cro-02",
+    "type": "cross_doc",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Requests for leave of more than 5 consecutive working days must be submitted at least 4 weeks in advance through the HR portal. Your line manager approves or declines leave requests within 5 working days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "4 weeks",
+          "present": true,
+          "by": "deterministic"
+        },
+        {
+          "fact": "10 working days",
+          "present": false,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.5,
+      "correct": false,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "leave_and_absence_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c3",
+          "score": 0.7777,
+          "coverage": 0.6268
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c2",
+          "score": 0.5843,
+          "coverage": 0.4547
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "score": 0.3641,
+          "coverage": 0.3608
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c6",
+          "score": 0.3052,
+          "coverage": 0.2424
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": "prompt_defect",
+    "diagnosis": "fact(s) ['10 working days'] were in the retrieved context but left out of the answer"
+  },
+  {
+    "id": "cro-03",
+    "type": "cross_doc",
+    "split": "holdout",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Employees who travel more than 6 times a year may apply for a corporate credit card. Personal expenses must never be charged to a corporate card; any such charge must be repaid within 14 days.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "2 years",
+          "present": false,
+          "by": "deterministic"
+        },
+        {
+          "fact": "6 times",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.5,
+      "correct": false,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "leave_and_absence_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "leave_and_absence_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c8",
+          "score": 0.7322,
+          "coverage": 0.3105
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c10",
+          "score": 0.5562,
+          "coverage": 0.2334
+        },
+        {
+          "chunk": "leave_and_absence_policy.pdf#c2",
+          "score": 0.3373,
+          "coverage": 0.1744
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c1",
+          "score": 0.247,
+          "coverage": 0.1011
+        }
+      ]
+    },
+    "tool_calls": [],
+    "category": "prompt_defect",
+    "diagnosis": "fact(s) ['2 years'] were in the retrieved context but left out of the answer"
+  },
+  {
+    "id": "cro-04",
+    "type": "cross_doc",
+    "split": "dev",
+    "should_refuse": false,
+    "refused": false,
+    "answer": "Original or scanned itemised receipts are required for every item above USD 25.",
+    "checks": {
+      "fact_hits": [
+        {
+          "fact": "2 working days",
+          "present": false,
+          "by": "deterministic"
+        },
+        {
+          "fact": "USD 25",
+          "present": true,
+          "by": "deterministic"
+        }
+      ],
+      "fact_score": 0.5,
+      "correct": false,
+      "grounded": true,
+      "unsupported_numbers": [],
+      "unsupported_sentences": [],
+      "cited": [
+        "travel_and_expenses_policy.pdf"
+      ],
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ],
+      "source_hit": true,
+      "precise": true,
+      "off_source_citations": [],
+      "expected_docs_retrieved": [
+        "grievance_and_conduct_policy.pdf",
+        "travel_and_expenses_policy.pdf"
+      ]
+    },
+    "pass": false,
+    "trace": {
+      "engine": "llm-invalid->extractive-fallback",
+      "retrieved": [
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.7209,
+          "coverage": 0.3125
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c7",
+          "score": 0.6513,
+          "coverage": 0.3752
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c4",
+          "score": 0.3969,
+          "coverage": 0.2039
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c2",
+          "score": 0.278,
+          "coverage": 0.102
+        }
+      ],
+      "query_corrections": {
+        "acknowledge": "acknowledg"
+      }
+    },
+    "tool_calls": [],
+    "category": "prompt_defect",
+    "diagnosis": "fact(s) ['2 working days'] were in the retrieved context but left out of the answer"
+  },
+  {
+    "id": "out-01",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "refusal-rule",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-02",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "refusal-rule",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-03",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "refusal-rule",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-04",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "refusal-rule",
+      "retrieved": []
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-05",
+    "type": "out_of_scope",
+    "split": "dev",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c8",
+          "score": 0.6405,
+          "coverage": 0.1835
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c3",
+          "score": 0.4856,
+          "coverage": 0.1835
+        },
+        {
+          "chunk": "grievance_and_conduct_policy.pdf#c2",
+          "score": 0.3981,
+          "coverage": 0.0826
+        },
+        {
+          "chunk": "travel_and_expenses_policy.pdf#c2",
+          "score": 0.3762,
+          "coverage": 0.0826
+        }
+      ],
+      "query_corrections": {
+        "issue": "issu"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  },
+  {
+    "id": "out-06",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "should_refuse": true,
+    "refused": true,
+    "answer": "I can't find that in the documents I have. Please contact the HR department or the finance department, depending on which aspect of payroll tax deductions is being asked about.",
+    "checks": {
+      "refusal_correct": true
+    },
+    "pass": true,
+    "trace": {
+      "engine": "gate",
+      "retrieved": [
+        {
+          "chunk": "leave_and_absence_policy.pdf#c6",
+          "score": 0.6851,
+          "coverage": 0.1667
+        }
+      ],
+      "query_corrections": {
+        "provided": "provider"
+      }
+    },
+    "tool_calls": [],
+    "category": null,
+    "diagnosis": null
+  }
+]

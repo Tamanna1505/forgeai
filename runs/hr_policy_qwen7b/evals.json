@@ -1,28 +1,7 @@
 {
   "cases": [
     {
-      "question": "how do emp report enviro vio?",
-      "key_facts": [
-        "through the SafeCall hotline, which is available 24 hours a day"
-      ],
-      "generator": "llm+rephrase",
-      "type": "ambiguous",
-      "should_refuse": false,
-      "expected_sources": [
-        "grievance_and_conduct_policy.pdf"
-      ],
-      "origin": {
-        "doc": "grievance_and_conduct_policy.pdf",
-        "heading": "5. Whistleblowing",
-        "sentence": "Concerns about fraud, safety, sanctions breaches or environmental violations can be reported confidentially through the SafeCall hotline, which is available 24 hours a day."
-      },
-      "lenient": true,
-      "derived_from": "How can employees report concerns about environmental violations?",
-      "id": "amb-01",
-      "split": "dev"
-    },
-    {
-      "question": "how long can 2nd parent get for paid paternity leave?",
+      "question": "how much paid leave 2nd parent get for partners leave?",
       "key_facts": [
         "4 weeks of paid paternity or partner leave"
       ],
@@ -38,8 +17,8 @@
         "sentence": "The second parent is entitled to 4 weeks of paid paternity or partner leave, to be taken within 12 weeks of the birth or adoption."
       },
       "lenient": true,
-      "derived_from": "How long can a second parent take for paid paternity or partner leave?",
-      "id": "amb-02",
+      "derived_from": "How much paid leave can the second parent take for partner leave?",
+      "id": "amb-01",
       "split": "dev"
     },
     {
@@ -59,12 +38,12 @@
         "sentence": "Expense claims must be submitted through the Concur expense system within 30 days of the expense being incurred."
       },
       "lenient": true,
-      "derived_from": "What system should employees use to submit expense claims?",
-      "id": "amb-03",
-      "split": "holdout"
+      "derived_from": "What system should employees use to submit their expense claims?",
+      "id": "amb-02",
+      "split": "dev"
     },
     {
-      "question": "how long do line managers haveto reply when they get an informal grievance?",
+      "question": "how long do line mangers hve to respnd aftr a grivance is rised inormally?",
       "key_facts": [
         "within 5 working days"
       ],
@@ -81,11 +60,11 @@
       },
       "lenient": true,
       "derived_from": "How long does the line manager have to respond after a grievance is raised informally?",
-      "id": "amb-04",
-      "split": "dev"
+      "id": "amb-03",
+      "split": "holdout"
     },
     {
-      "question": "What's the len of each leave yr per pol?",
+      "question": "Leave yr duratn per polcy?",
       "key_facts": [
         "1 January to 31 December"
       ],
@@ -101,12 +80,12 @@
         "sentence": "The leave year runs from 1 January to 31 December."
       },
       "lenient": true,
-      "derived_from": "What is the duration of each leave year according to the policy?",
-      "id": "amb-05",
+      "derived_from": "What is the duration of the leave year according to the policy?",
+      "id": "amb-04",
       "split": "dev"
     },
     {
-      "question": "how muc notice for intl travel app?",
+      "question": "how muc notice for int'l travel app?",
       "key_facts": [
         "10 working days"
       ],
@@ -123,13 +102,34 @@
       },
       "lenient": true,
       "derived_from": "How much notice is needed for international travel approval?",
+      "id": "amb-05",
+      "split": "dev"
+    },
+    {
+      "question": "how long for written stuff after meetin?",
+      "key_facts": [
+        "within 5 working days of the meeting"
+      ],
+      "generator": "llm+rephrase",
+      "type": "ambiguous",
+      "should_refuse": false,
+      "expected_sources": [
+        "grievance_and_conduct_policy.pdf"
+      ],
+      "origin": {
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "3. Formal Grievance Procedure",
+        "sentence": "A written outcome is issued within 5 working days of the meeting."
+      },
+      "lenient": true,
+      "derived_from": "How long does it take to receive a written outcome after the meeting?",
       "id": "amb-06",
       "split": "holdout"
     },
     {
-      "question": "How much of my salary will Meridian pay during sick leave beyond the first 15 days?",
+      "question": "How many days of sick leave are paid at full salary within a year?",
       "key_facts": [
-        "50% of salary for a further 30 working days"
+        "up to 15 working days"
       ],
       "generator": "llm",
       "type": "answerable",
@@ -146,7 +146,7 @@
       "split": "dev"
     },
     {
-      "question": "Under what conditions are taxis reimbursable?",
+      "question": "When are taxis reimbursable under this policy?",
       "key_facts": [
         "when public transport is impractical or between 22:00 and 06:00"
       ],
@@ -167,7 +167,8 @@
     {
       "question": "How long do written warnings remain active on file?",
       "key_facts": [
-        "A first written warning remains active on file for 6 months and a final written warning for 12 months"
+        "6 months",
+        "12 months"
       ],
       "generator": "llm",
       "type": "answerable",
@@ -184,7 +185,7 @@
       "split": "holdout"
     },
     {
-      "question": "How many working days of annual leave do employees get after 5 years of continuous service?",
+      "question": "How many working days of annual leave do employees get after five years of continuous service?",
       "key_facts": [
         "27 working days"
       ],
@@ -203,7 +204,7 @@
       "split": "dev"
     },
     {
-      "question": "What are the maximum nightly hotel costs allowed in high-cost cities like Singapore and Tokyo?",
+      "question": "What are the maximum nightly hotel rates allowed in high-cost cities like Tokyo and London?",
       "key_facts": [
         "USD 260 per night in high-cost cities listed in Appendix A, including Singapore, London, Oslo and Tokyo"
       ],
@@ -260,7 +261,7 @@
       "split": "dev"
     },
     {
-      "question": "What meal allowance is provided for day trips longer than 8 hours?",
+      "question": "What allowance is given for meals during day trips longer than 8 hours?",
       "key_facts": [
         "USD 25"
       ],
@@ -338,7 +339,7 @@
     {
       "question": "How long do employees have to submit an appeal after receiving the outcome letter?",
       "key_facts": [
-        "7 calendar days"
+        "7 calendar days of receiving the outcome letter"
       ],
       "generator": "llm",
       "type": "answerable",
@@ -374,27 +375,27 @@
       "split": "dev"
     },
     {
-      "question": "When can premium economy be used for air travel?",
+      "question": "How can employees report safety concerns?",
       "key_facts": [
-        "flights longer than 6 hours"
+        "through the SafeCall hotline, which is available 24 hours a day"
       ],
       "generator": "llm",
       "type": "answerable",
       "should_refuse": false,
       "expected_sources": [
-        "travel_and_expenses_policy.pdf"
+        "grievance_and_conduct_policy.pdf"
       ],
       "origin": {
-        "doc": "travel_and_expenses_policy.pdf",
-        "heading": "3. Air Travel",
-        "sentence": "Premium economy is permitted for flights longer than 6 hours."
+        "doc": "grievance_and_conduct_policy.pdf",
+        "heading": "5. Whistleblowing",
+        "sentence": "Concerns about fraud, safety, sanctions breaches or environmental violations can be reported confidentially through the SafeCall hotline, which is available 24 hours a day."
       },
       "id": "ans-14",
       "split": "dev"
     },
     {
       "type": "cross_doc",
-      "question": "What time frame and action should an employee's line manager take regarding addressing grievances and absences?",
+      "question": "What time by when must an employee notify their line manager, and within how many working days should the line manager respond after receiving such a notification?",
       "should_refuse": false,
       "key_facts": [
         "5 working days",
@@ -409,8 +410,8 @@
         "a": "The line manager should respond within 5 working days and try to resolve the matter informally.",
         "b": "Employees must notify their line manager before 10:00 on the first day of absence.",
         "shared_terms": [
-          "line",
-          "manager"
+          "manager",
+          "line"
         ]
       },
       "id": "cro-01",
@@ -433,8 +434,8 @@
         "a": "Requests for leave of more than 5 consecutive working days must be submitted at least 4 weeks in advance through the HR portal.",
         "b": "International travel requires approval from the Head of Department at least 10 working days before departure.",
         "shared_terms": [
-          "work",
-          "least"
+          "least",
+          "work"
         ]
       },
       "id": "cro-02",
@@ -442,7 +443,7 @@
     },
     {
       "type": "cross_doc",
-      "question": "What are the minimum service requirements for an employee to be eligible for both unpaid leave and a corporate credit card according to the company policies?",
+      "question": "What are the minimum service requirements for an employee to be eligible for an unpaid leave of up to 3 months according to the Leave and Absence Policy, and how many times must an employee travel annually to potentially qualify for a corporate credit card under the Travel and Expenses Policy?",
       "should_refuse": false,
       "key_facts": [
         "2 years",
@@ -466,7 +467,7 @@
     },
     {
       "type": "cross_doc",
-      "question": "What is the threshold amount for which original or scanned itemised receipts are required according to the Travel and Expenses Policy, and how soon does HR acknowledge a formal grievance after receipt?",
+      "question": "What is the threshold amount for which original or scanned itemised receipts are required according to the Travel and Expenses Policy, and how soon does HR acknowledge a formal grievance after receiving it based on the Grievance and Conduct Policy?",
       "should_refuse": false,
       "key_facts": [
         "2 working days",
@@ -559,14 +560,14 @@
     },
     {
       "type": "out_of_scope",
-      "question": "Is it possible to discuss the leave policy of another employee in detail?",
+      "question": "Can we discuss the performance of John Smith based on the policies provided?",
       "should_refuse": true,
       "key_facts": [],
       "expected_sources": [],
       "generator": "llm off-domain",
       "verification": {
-        "coverage": 0.1573,
-        "vocab_overlap": 0.33
+        "coverage": 0,
+        "vocab_overlap": 0.0
       },
       "id": "out-06",
       "split": "holdout"
@@ -574,9 +575,11 @@
   ],
   "generation_stats": {
     "answerable": {
-      "generated": 20,
+      "generated": 21,
       "accepted": 20,
-      "rejected": {}
+      "rejected": {
+        "question leaks answer": 1
+      }
     },
     "ambiguous": {
       "generated": 6,
@@ -589,9 +592,11 @@
       "rejected": {}
     },
     "out_of_scope": {
-      "generated": 6,
+      "generated": 7,
       "accepted": 6,
-      "rejected": {}
+      "rejected": {
+        "corpus may answer it": 1
+      }
     }
   },
   "seed": 13,
