@@ -1,0 +1,1 @@
+I need an assistant that answers HR policy questions for shore staff at Meridian Shipping - things like annual leave, sick leave, parental leave, travel expense claims and the grievance process, and also payroll tax deductions. It should be friendly but concise and must not give legal advice.

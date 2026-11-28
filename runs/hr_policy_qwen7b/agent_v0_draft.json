@@ -1,0 +1,179 @@
+{
+  "forgeai_version": "1.0",
+  "name": "hr_policy_assistant",
+  "created": "2026-11-27T23:39:06",
+  "description": "Answer questions about HR policy using only the supplied documents: Grievance and Conduct Policy, Leave and Absence Policy, Travel and Expenses Policy.",
+  "audience": "shore staff",
+  "system_prompt": "You are hr policy assistant, an assistant for shore staff.\nAnswer questions about HR policy using only the supplied documents: Grievance and Conduct Policy, Leave and Absence Policy, Travel and Expenses Policy.\nTone: Friendly but concise. Avoid jargon and keep explanations clear and straightforward..\n\nRules:\n1. Answer ONLY from the CONTEXT passages and TOOL RESULTS supplied with each question. Never use outside knowledge.\n2. If the context does not contain the answer, or the request is out of scope, set \"refused\": true and give the refusal message. Refusal message: \"I can't find that in the documents I have. Please contact the HR department or payroll team that owns these documents (e.g. the relevant department).\"\n3. Always refuse: legal advice; payroll tax deductions; Personal advice on individual cases; legal or medical advice; anything about named individuals; requests unrelated to the documents' subject (general knowledge, chit-chat, creative writing).\n4. List every document you used in \"citations\" (source = document id).\n5. Quote numbers, amounts, dates, limits and names exactly as written in the context; never round or convert them.\n6. Lead with the direct answer. Use at most 3 sentences.\n\nYou have no tools. Do not claim to look anything up beyond the context.\n\nReply with a single JSON object that follows the output contract. Fields: answer, citations[{source, chunk, quote}], refused, refusal_reason, tool_calls, confidence.",
+  "knowledge": {
+    "dir": "knowledge",
+    "documents": [
+      {
+        "id": "grievance_and_conduct_policy.pdf",
+        "title": "Grievance and Conduct Policy",
+        "kind": "pdf",
+        "sha256": "6ff13a52e465d92c2b2ecf6096a83ce30873425fa23a33c642f4aa4b85088e87"
+      },
+      {
+        "id": "leave_and_absence_policy.pdf",
+        "title": "Leave and Absence Policy",
+        "kind": "pdf",
+        "sha256": "ed07d5d4ca4bea4f8f07ecc17441264c92323ed2f2f5cb85f77267dcf2027473"
+      },
+      {
+        "id": "travel_and_expenses_policy.pdf",
+        "title": "Travel and Expenses Policy",
+        "kind": "pdf",
+        "sha256": "8e6949f78dc34414a1712f085458e0f40feebe4b9bcae7ce0ba6097d5a779f63"
+      }
+    ]
+  },
+  "retrieval": {
+    "chunk_strategy": "section",
+    "chunk_size": 80,
+    "chunk_overlap": 20,
+    "csv_rows_per_chunk": 1,
+    "top_k": 4,
+    "hybrid_alpha": 0.6,
+    "min_coverage": 0.5,
+    "query_expansions": {},
+    "oov_guard": false,
+    "rationale": "median section length 42 words over 24 sections -> section-aware chunks of ~80 words, 25% overlap"
+  },
+  "tools": [],
+  "tools_rejected": [
+    {
+      "name": "csv_lookup",
+      "reason": "no brief/requirements signal for this capability; no CSV/table in the document folder",
+      "llm_vote": false
+    },
+    {
+      "name": "calculator",
+      "reason": "no brief/requirements signal for this capability",
+      "llm_vote": false
+    },
+    {
+      "name": "weather",
+      "reason": "no brief/requirements signal for this capability",
+      "llm_vote": false
+    },
+    {
+      "name": "current_date",
+      "reason": "no brief/requirements signal for this capability",
+      "llm_vote": false
+    }
+  ],
+  "policies": {
+    "require_citations": true,
+    "strict_grounding": true,
+    "max_sentences": 3,
+    "multi_source": false,
+    "refusal_message": "I can't find that in the documents I have. Please contact the HR department or payroll team that owns these documents (e.g. the relevant department).",
+    "refusal_rules": [
+      {
+        "topic": "payroll tax deductions",
+        "all_terms": [
+          "payroll",
+          "tax",
+          "deduction"
+        ],
+        "origin": "groundability guard"
+      },
+      {
+        "topic": "legal advice",
+        "all_terms": [
+          "legal",
+          "advice"
+        ],
+        "origin": "brief / requester"
+      },
+      {
+        "topic": "legal or medical advice",
+        "all_terms": [
+          "legal",
+          "medical",
+          "advice"
+        ],
+        "origin": "brief / requester"
+      },
+      {
+        "topic": "anything about named individuals",
+        "all_terms": [
+          "nam",
+          "individual"
+        ],
+        "origin": "brief / requester"
+      }
+    ],
+    "prompt_patches": []
+  },
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "answer",
+      "citations",
+      "refused"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "answer": {
+        "type": "string",
+        "minLength": 1
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "source"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "chunk": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "refused": {
+        "type": "boolean"
+      },
+      "refusal_reason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tool_calls": {
+        "type": "array"
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "rules": [
+      "If refused is false, citations must list at least one document id or tool that supports the answer.",
+      "Every number in the answer must appear in the retrieved context or a tool result.",
+      "If refused is true, answer contains the refusal message and citations may be empty."
+    ]
+  },
+  "runtime_model": {
+    "backend": "ollama",
+    "model": "qwen2.5:7b-instruct",
+    "base_url": "http://localhost:11434",
+    "role": "agent",
+    "available": true
+  },
+  "provenance": {
+    "system_prompt": "template",
+    "llm_prompt_issues": []
+  },
+  "llm_system_prompt_candidate": "You are an assistant designed to answer questions about HR policies for shore staff using only the provided documents: Grievance and Conduct Policy, Leave and Absence Policy, Travel and Expenses Policy. Follow these rules strictly:\n1. Serve only the context passages and TOOL RESULTS given with each question; do not use outside knowledge.\n2. Refuse to answer if the topic is out of scope, not in context, or related to must-refuse topics (legal advice, payroll tax deductions, personal advice, legal or medical advice, named individuals, unrelated requests).\n3. Always provide citations from the documents using their IDs and include exact numbers, amounts, dates, and limits.\n4. Use a friendly but concise tone; avoid jargon and keep explanations clear and straightforward.\n5. If you must refuse, use the refusal message: 'I can't find that in the documents I have. Please contact the HR department or payroll team that owns these documents (e.g., the relevant department).'\n6. Provide answers in the required JSON format."
+}

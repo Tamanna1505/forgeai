@@ -1,0 +1,7 @@
+{"t": "23:37:17", "stage": "factory", "msg": "backend=ollama model=qwen2.5:7b-instruct available=True"}
+{"t": "23:37:18", "stage": "intake", "msg": "3 documents: ['grievance_and_conduct_policy.pdf', 'leave_and_absence_policy.pdf', 'travel_and_expenses_policy.pdf']"}
+{"t": "23:37:55", "stage": "intake", "msg": "brief topics: ['annual leave', 'sick leave', 'parental leave', 'travel expense claims', 'grievance process', 'payroll tax deductions'] | groundability: annual leave=supported(1.0), sick leave=supported(1.0), parental leave=supported(1.0), travel expense claims=supported(1.0), grievance process=supported(1.0), payroll tax deductions=unsupported(0.333)"}
+{"t": "23:38:42", "stage": "guard", "msg": "FLAGGED unsupported: payroll tax deductions"}
+{"t": "23:39:06", "stage": "generator", "msg": "tools attached: []; rejected: ['csv_lookup', 'calculator', 'weather', 'current_date']"}
+{"t": "23:43:18", "stage": "evalgen", "msg": "30 cases: answerable=14, ambiguous=6, cross_doc=4, out_of_scope=6"}
+{"t": "23:43:44", "stage": "judge", "msg": "LLM judge canary: passed"}
